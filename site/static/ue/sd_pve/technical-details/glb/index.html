@@ -1,0 +1,1382 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fab technical details — GLB</title><style>
+body{font:15px/1.5 system-ui;background:#17191c;color:#eee;max-width:1100px;margin:auto;padding:24px}
+details{background:#24272c;margin:16px 0;padding:18px;border-radius:8px}summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:16px}
+fieldset{border:0;margin:0;padding:0}label{display:block}input[type=text]{display:block;background:#17191c;color:#fff;padding:9px;width:90%;border:1px solid #777;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.range{margin-top:14px}
+
+.choices { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+.choice { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px;
+  border: 1px solid #717780; border-radius: 5px; color: #c4c4cb; }
+.choice.selected { background: #183d45; border-color: #50d6e8; color: #eaffff; font-weight: 700; }
+.choice-indicator { font: 18px/1 sans-serif; }
+
+</style><h1>GLB technical details</h1>
+<p>Exchange/GLB</p><p>Measured 2026-11-29T13:04:57.547701+00:00. Review blank fields using the CSV explanations and enter their applicable values in Fab.</p>
+<details open><summary>Geometry</summary><div class="body"><label class="range"><input type="checkbox" role="switch" disabled checked> Use range for multiple assets</label><div class="grid"><label>Total triangles<input type="text" readonly value="410267" placeholder="Review in Fab"></label><label>Pack of multiple assets<input type="text" readonly value="" placeholder="Review in Fab"></label><label>Triangles<input type="text" readonly value="50048 – 194119" placeholder="Review in Fab"></label><label>Quads<input type="text" readonly value="0" placeholder="Review in Fab"></label><label>Polygons<input type="text" readonly value="50048 – 194119" placeholder="Review in Fab"></label><label>Vertices<input type="text" readonly value="104912 – 196332" placeholder="Review in Fab"></label><label>Assets<input type="text" readonly value="" placeholder="Review in Fab"></label><label>Unique meshes<input type="text" readonly value="5" placeholder="Review in Fab"></label><fieldset><legend>Includes LODs</legend><div class="choices" role="radiogroup" aria-label="Includes LODs" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>LODs<input type="text" readonly value="" placeholder="Review in Fab"></label><label>Bounding box size<input type="text" readonly value="" placeholder="Review in Fab"></label><label>Bounding box size X<input type="text" readonly value="6.25034" placeholder="Review in Fab"></label><label>Bounding box size Y<input type="text" readonly value="10.198596" placeholder="Review in Fab"></label><label>Bounding box size Z<input type="text" readonly value="5.873114" placeholder="Review in Fab"></label><fieldset><legend>Has collision</legend><div class="choices" role="radiogroup" aria-label="Has collision" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>Collision type<input type="text" readonly value="" placeholder="Review in Fab"></label></div></div></details><details open><summary>Materials and textures</summary><div class="body"><label class="range"><input type="checkbox" role="switch" disabled checked> Use range for multiple assets</label><div class="grid"><label>Texture resolution<input type="text" readonly value="1024 – 2048" placeholder="Review in Fab"></label><label>Materials<input type="text" readonly value="1 – 33" placeholder="Review in Fab"></label><fieldset><legend>Custom shaders</legend><div class="choices" role="radiogroup" aria-label="Custom shaders" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>Textures<input type="text" readonly value="3 – 67" placeholder="Review in Fab"></label><label>Normal map orientation<input type="text" readonly value="OpenGL (+Y)" placeholder="Review in Fab"></label><label>UV channels<input type="text" readonly value="1 – 3" placeholder="Review in Fab"></label><label>Clean UV<input type="text" readonly value="" placeholder="Review in Fab"></label><label>Overlapping UV<input type="text" readonly value="" placeholder="Review in Fab"></label><label>UDIM<input type="text" readonly value="" placeholder="Review in Fab"></label><label>UDIM tiles<input type="text" readonly value="" placeholder="Review in Fab"></label><fieldset><legend>Vertex colors</legend><div class="choices" role="radiogroup" aria-label="Vertex colors" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>Scanned<input type="text" readonly value="" placeholder="Review in Fab"></label></div></div></details><details open><summary>Rigging and animation</summary><div class="body"><label class="range"><input type="checkbox" role="switch" disabled> Use range for multiple assets</label><div class="grid"><fieldset><legend>Animated</legend><div class="choices" role="radiogroup" aria-label="Animated" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><fieldset><legend>Rigged animation</legend><div class="choices" role="radiogroup" aria-label="Rigged animation" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>Animation tracks<input type="text" readonly value="0" placeholder="Review in Fab"></label><fieldset><legend>Solid animation</legend><div class="choices" role="radiogroup" aria-label="Solid animation" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><fieldset><legend>Morph animation / blendshapes</legend><div class="choices" role="radiogroup" aria-label="Morph animation / blendshapes" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><fieldset><legend>Scale animation</legend><div class="choices" role="radiogroup" aria-label="Scale animation" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><fieldset><legend>Baked animation</legend><div class="choices" role="radiogroup" aria-label="Baked animation" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><fieldset><legend>IK bones included</legend><div class="choices" role="radiogroup" aria-label="IK bones included" aria-readonly="true"><span class="choice" role="radio" aria-checked="false" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">○</span> Yes</span><span class="choice selected" role="radio" aria-checked="true" aria-disabled="true"><span class="choice-indicator" aria-hidden="true">●</span> No</span></div></fieldset><label>Characters<input type="text" readonly value="" placeholder="Review in Fab"></label></div></div></details><h2>Additional information</h2><pre>GLB uses glTF Y-up metres. Materials and Textures use ranges per delivery file. The files contain 88 embedded images, with 21 distinct image payloads. Material definitions shared across files total 33.
+
+The file inventory includes per-file mesh counts and expanded instance triangles.
+
+Scene dimensions use referenced base-mesh vertices at each scene node transform. They describe the rest geometry before skinning, morphing or animation.
+
+The inventory contains 6 top-level delivery files and 5 unique meshes. Use the product&#x27;s standalone items to classify the Fab Assets and Pack fields.
+
+UE asset inventory counts packages. Exchange geometry is deduplicated within each format. Material and texture field scopes are stated below.
+
+Geometry counts describe the exchange files or the source geometry identified in the inventory. Expanded instances are separate.
+
+Bounding axis dimensions are in metres in the coordinate system recorded in the inventory. Texture sizes are in pixels.
+
+Fields requiring publisher review include provenance and behavior that file statistics cannot establish.
+
+Inspect materials, lighting, UVs and animation in the delivered project before submission.
+
+https://www.fab.com/o/technical-requirements
+
+https://legal.epicgames.com/epicgames/content-guidelines</pre><h2>Measured inventory</h2><pre>{
+  &quot;mesh_details&quot;: [
+    {
+      &quot;asset&quot;: &quot;SM_SDTree_Bare&quot;,
+      &quot;id&quot;: &quot;991f1dd3853f8e7b1af2e3acaaf7499cf29488a32e87ad35b904bfe3f889d319&quot;,
+      &quot;triangles&quot;: 194119,
+      &quot;vertices&quot;: 104912,
+      &quot;uv_channels&quot;: 3,
+      &quot;vertex_colors&quot;: false
+    },
+    {
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01&quot;,
+      &quot;id&quot;: &quot;a17d84dd72b839991a452dbe9aa6a75d97d6af8d7ce55468b4e6b09fbba2591a&quot;,
+      &quot;triangles&quot;: 50048,
+      &quot;vertices&quot;: 150144,
+      &quot;uv_channels&quot;: 1,
+      &quot;vertex_colors&quot;: false
+    },
+    {
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02&quot;,
+      &quot;id&quot;: &quot;0000cb868a28f0540e4f7a9daef34d5c2aea91596d2b1f905ecbccd09ae75df3&quot;,
+      &quot;triangles&quot;: 50372,
+      &quot;vertices&quot;: 151116,
+      &quot;uv_channels&quot;: 1,
+      &quot;vertex_colors&quot;: false
+    },
+    {
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03&quot;,
+      &quot;id&quot;: &quot;f9b71eef888e2329e93a1e4a1624b2c43a7088309633998fd99a46420f259ada&quot;,
+      &quot;triangles&quot;: 50284,
+      &quot;vertices&quot;: 150852,
+      &quot;uv_channels&quot;: 1,
+      &quot;vertex_colors&quot;: false
+    },
+    {
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04&quot;,
+      &quot;id&quot;: &quot;3b4464a6270cc343a2551272ad59b8fe415f70a8b46c172c8cbc15a1bd2c2ed6&quot;,
+      &quot;triangles&quot;: 65444,
+      &quot;vertices&quot;: 196332,
+      &quot;uv_channels&quot;: 1,
+      &quot;vertex_colors&quot;: false
+    }
+  ],
+  &quot;textures&quot;: [
+    {
+      &quot;id&quot;: &quot;24c8bca3c57b7404a3fdd4526b50afd61f2f1c79dd5563aaa8731bb334ffa9ff&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 1024,
+      &quot;asset&quot;: &quot;SDTree_Bare.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fc66b52dd0f0e2e5eccec878f01244e6eb5b2b061a62dd08bdbf029dcbf51faa&quot;,
+      &quot;width&quot;: 708,
+      &quot;height&quot;: 1088,
+      &quot;asset&quot;: &quot;SDTree_Bare.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2dfa31fa96504b86639cfec2aea552b2c4ce52213d5bd21c95162ba90721ecc9&quot;,
+      &quot;width&quot;: 708,
+      &quot;height&quot;: 1088,
+      &quot;asset&quot;: &quot;SDTree_Bare.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;24c8bca3c57b7404a3fdd4526b50afd61f2f1c79dd5563aaa8731bb334ffa9ff&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 1024,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image6&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image9&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image10&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image11&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image12&quot;
+    },
+    {
+      &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image13&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image14&quot;
+    },
+    {
+      &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image15&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image16&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image17&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image18&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fc66b52dd0f0e2e5eccec878f01244e6eb5b2b061a62dd08bdbf029dcbf51faa&quot;,
+      &quot;width&quot;: 708,
+      &quot;height&quot;: 1088,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image19&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2dfa31fa96504b86639cfec2aea552b2c4ce52213d5bd21c95162ba90721ecc9&quot;,
+      &quot;width&quot;: 708,
+      &quot;height&quot;: 1088,
+      &quot;asset&quot;: &quot;SDTree_Leafy.glb#image20&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image6&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image9&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image10&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image11&quot;
+    },
+    {
+      &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image12&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image13&quot;
+    },
+    {
+      &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image14&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image15&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image16&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01.glb#image17&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image6&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image9&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image10&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image11&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image12&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image13&quot;
+    },
+    {
+      &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image14&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image15&quot;
+    },
+    {
+      &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image16&quot;
+    },
+    {
+      &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02.glb#image17&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image6&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image9&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image10&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image11&quot;
+    },
+    {
+      &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image12&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03.glb#image13&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image0&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+      &quot;width&quot;: 2048,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image1&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image2&quot;
+    },
+    {
+      &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image3&quot;
+    },
+    {
+      &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image4&quot;
+    },
+    {
+      &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image5&quot;
+    },
+    {
+      &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image6&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image7&quot;
+    },
+    {
+      &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image8&quot;
+    },
+    {
+      &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image9&quot;
+    },
+    {
+      &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image10&quot;
+    },
+    {
+      &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image11&quot;
+    },
+    {
+      &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image12&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+      &quot;width&quot;: 1024,
+      &quot;height&quot;: 2048,
+      &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04.glb#image13&quot;
+    }
+  ],
+  &quot;files&quot;: [
+    {
+      &quot;file&quot;: &quot;SDTree_Bare.glb&quot;,
+      &quot;bytes&quot;: 11317680,
+      &quot;meshes&quot;: 1,
+      &quot;materials&quot;: 1,
+      &quot;textures&quot;: 3,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 194119,
+      &quot;mesh_instances&quot;: 1,
+      &quot;expanded_triangles&quot;: 194119,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_Bare&quot;,
+          &quot;id&quot;: &quot;991f1dd3853f8e7b1af2e3acaaf7499cf29488a32e87ad35b904bfe3f889d319&quot;,
+          &quot;triangles&quot;: 194119,
+          &quot;vertices&quot;: 104912,
+          &quot;uv_channels&quot;: 3,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;65702f45834bd1685e36c4d9ea1bd9311c0f8af4efc4d76c98dfbccb905941a5&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;24c8bca3c57b7404a3fdd4526b50afd61f2f1c79dd5563aaa8731bb334ffa9ff&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 1024
+        },
+        {
+          &quot;id&quot;: &quot;fc66b52dd0f0e2e5eccec878f01244e6eb5b2b061a62dd08bdbf029dcbf51faa&quot;,
+          &quot;width&quot;: 708,
+          &quot;height&quot;: 1088
+        },
+        {
+          &quot;id&quot;: &quot;2dfa31fa96504b86639cfec2aea552b2c4ce52213d5bd21c95162ba90721ecc9&quot;,
+          &quot;width&quot;: 708,
+          &quot;height&quot;: 1088
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        5.558992,
+        9.934149,
+        5.362669
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [],
+      &quot;includes_lods&quot;: false
+    },
+    {
+      &quot;file&quot;: &quot;SDTree_Leafy.glb&quot;,
+      &quot;bytes&quot;: 90257132,
+      &quot;meshes&quot;: 5,
+      &quot;materials&quot;: 33,
+      &quot;textures&quot;: 67,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 410267,
+      &quot;mesh_instances&quot;: 3062,
+      &quot;expanded_triangles&quot;: 164889111,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_Bare&quot;,
+          &quot;id&quot;: &quot;991f1dd3853f8e7b1af2e3acaaf7499cf29488a32e87ad35b904bfe3f889d319&quot;,
+          &quot;triangles&quot;: 194119,
+          &quot;vertices&quot;: 104912,
+          &quot;uv_channels&quot;: 3,
+          &quot;vertex_colors&quot;: false
+        },
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01&quot;,
+          &quot;id&quot;: &quot;a17d84dd72b839991a452dbe9aa6a75d97d6af8d7ce55468b4e6b09fbba2591a&quot;,
+          &quot;triangles&quot;: 50048,
+          &quot;vertices&quot;: 150144,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        },
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02&quot;,
+          &quot;id&quot;: &quot;0000cb868a28f0540e4f7a9daef34d5c2aea91596d2b1f905ecbccd09ae75df3&quot;,
+          &quot;triangles&quot;: 50372,
+          &quot;vertices&quot;: 151116,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        },
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03&quot;,
+          &quot;id&quot;: &quot;f9b71eef888e2329e93a1e4a1624b2c43a7088309633998fd99a46420f259ada&quot;,
+          &quot;triangles&quot;: 50284,
+          &quot;vertices&quot;: 150852,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        },
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04&quot;,
+          &quot;id&quot;: &quot;3b4464a6270cc343a2551272ad59b8fe415f70a8b46c172c8cbc15a1bd2c2ed6&quot;,
+          &quot;triangles&quot;: 65444,
+          &quot;vertices&quot;: 196332,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;65702f45834bd1685e36c4d9ea1bd9311c0f8af4efc4d76c98dfbccb905941a5&quot;,
+        &quot;0ca287399af52119196b4b1beab8cf3a1241f6fa7e6ba6b54861451a5c48132d&quot;,
+        &quot;ade11d9fe05684bb3854397afcdc66245a28fed0ec10903e69d971f740627a83&quot;,
+        &quot;39464ab0fbefd6ba35c3b11bb1a7ed1f4810a1af9127fa391fe08cf3a05d7767&quot;,
+        &quot;669700fe25a02df106e7267f293f1bd70f5f931a347696523d5297e95378b7db&quot;,
+        &quot;d065f55a9ac95b5fcaadcef2e68e3dc5024f9cd7ac0be74e2f9f73f282cb82f6&quot;,
+        &quot;c38c73624ce44d238a93bce841a1bbbca27496ba42c1a4bbac85b9329692ae80&quot;,
+        &quot;28c0ac44e72e7375076d634b980a6d9da8cecc7c17532ee8d6af423f3acf242b&quot;,
+        &quot;e6e9bcf30fe35de86006be27c70a34d1084bb3600a5c4231f4c8e695b54a149c&quot;,
+        &quot;56c96d542acce25f6eb4fa841071aa8e839884f1d6731b16d5bc7987cabbc9a8&quot;,
+        &quot;a293742e5c8a778c94a2b3c61e6335afb97fe1d25b14a7c6a5a09a71410f6728&quot;,
+        &quot;29e0621480ab7c786b3241bb410e1b715fa38e641ed4ac222edd640273f76f8d&quot;,
+        &quot;281e38e566c12e1e01e16550b09dbe17ce36db5db29f5f5d7a296b3979548f40&quot;,
+        &quot;460823a6e57ddd8e8d22ea93e718749b52c2149ea5b70b25f44add80e3df9d0d&quot;,
+        &quot;c39cc825edb367a9a1de0483a4390079c9c0af30aa6e34503d9c54a76f5cdbe1&quot;,
+        &quot;5b2eb31cce1eddfe27698b570bf13a180d58d4645f7b32520f29e3a5031c600c&quot;,
+        &quot;0d7fb46fdd419208206088627b9491de6423d1f262ffdbb685164f25082a3c1e&quot;,
+        &quot;bcee4a2d77d798b33d75c68f17e20e404a22e40373eb1565bfecbf4ee5330906&quot;,
+        &quot;395f7f48e10afabe0a8731d81b62225f2f36792142724b09950900a3c37d1a01&quot;,
+        &quot;47ae5e0796c976f92072d864651002007463614822a8e60a4399f619407bfd65&quot;,
+        &quot;1105b508e3b1188cc991df1f76cf3eb0033eae9c926cb922ba993b2045f4d4f2&quot;,
+        &quot;8aabd3f06f9c593db3517d3f48b466b3df26ad1ac15c8bfc91bf01247cf855a0&quot;,
+        &quot;d5007f2f5226709ba85653e76990d72c4d8209f19e335a9008a05763087813da&quot;,
+        &quot;145892be22b146a8dd8334a36e735a0a1a3217290d06f022fc1abcaa7dd53883&quot;,
+        &quot;2ecdac78563947ef8e0a1c9ec21b7953e2c4ce668a06444728339e2b0589cf98&quot;,
+        &quot;f14c4652232960d7ffbccf4546eec5b77792e52cbfd9d84c08a4a79652d22548&quot;,
+        &quot;bd1222c101d345c5e7b059bc4f72a462e43e6e49780e7e207a3b625fdbc7542c&quot;,
+        &quot;ce5ca0a987e687c5ddd29fe596bf2c5fc48367130fd7e5bba285f723e35b8468&quot;,
+        &quot;ced4c3f1576fa1e1dc1f2f788f232c58f69460a8c57568747561b31078954ea8&quot;,
+        &quot;79c8819dde5d06b1bfd9e5d72c1590276db8edb37dfe50f63d2ac335592b05a5&quot;,
+        &quot;8dc24ac9c1875703126c04d1f5a0f39372e605544ca721dc2642fdbef5c1c061&quot;,
+        &quot;437f91c8589effce3f68aa8bfe44b0ad3f0e2268a3f114cacf2d42ac2c376991&quot;,
+        &quot;b66a2deefbf5a23e9598560ddd8233c5d20ad8119bef3b1324b6b2cb8487c051&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;24c8bca3c57b7404a3fdd4526b50afd61f2f1c79dd5563aaa8731bb334ffa9ff&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 1024
+        },
+        {
+          &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fc66b52dd0f0e2e5eccec878f01244e6eb5b2b061a62dd08bdbf029dcbf51faa&quot;,
+          &quot;width&quot;: 708,
+          &quot;height&quot;: 1088
+        },
+        {
+          &quot;id&quot;: &quot;2dfa31fa96504b86639cfec2aea552b2c4ce52213d5bd21c95162ba90721ecc9&quot;,
+          &quot;width&quot;: 708,
+          &quot;height&quot;: 1088
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        6.25034,
+        10.198596,
+        5.873114
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [
+        &quot;KHR_materials_specular&quot;
+      ],
+      &quot;includes_lods&quot;: false
+    },
+    {
+      &quot;file&quot;: &quot;SM_SDTree_LeafyTwig_01.glb&quot;,
+      &quot;bytes&quot;: 60776024,
+      &quot;meshes&quot;: 1,
+      &quot;materials&quot;: 9,
+      &quot;textures&quot;: 18,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 50048,
+      &quot;mesh_instances&quot;: 1,
+      &quot;expanded_triangles&quot;: 50048,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_01&quot;,
+          &quot;id&quot;: &quot;a17d84dd72b839991a452dbe9aa6a75d97d6af8d7ce55468b4e6b09fbba2591a&quot;,
+          &quot;triangles&quot;: 50048,
+          &quot;vertices&quot;: 150144,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;0ca287399af52119196b4b1beab8cf3a1241f6fa7e6ba6b54861451a5c48132d&quot;,
+        &quot;ade11d9fe05684bb3854397afcdc66245a28fed0ec10903e69d971f740627a83&quot;,
+        &quot;39464ab0fbefd6ba35c3b11bb1a7ed1f4810a1af9127fa391fe08cf3a05d7767&quot;,
+        &quot;669700fe25a02df106e7267f293f1bd70f5f931a347696523d5297e95378b7db&quot;,
+        &quot;d065f55a9ac95b5fcaadcef2e68e3dc5024f9cd7ac0be74e2f9f73f282cb82f6&quot;,
+        &quot;c38c73624ce44d238a93bce841a1bbbca27496ba42c1a4bbac85b9329692ae80&quot;,
+        &quot;28c0ac44e72e7375076d634b980a6d9da8cecc7c17532ee8d6af423f3acf242b&quot;,
+        &quot;e6e9bcf30fe35de86006be27c70a34d1084bb3600a5c4231f4c8e695b54a149c&quot;,
+        &quot;56c96d542acce25f6eb4fa841071aa8e839884f1d6731b16d5bc7987cabbc9a8&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        0.119229,
+        0.253735,
+        0.131208
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [
+        &quot;KHR_materials_specular&quot;
+      ],
+      &quot;includes_lods&quot;: false
+    },
+    {
+      &quot;file&quot;: &quot;SM_SDTree_LeafyTwig_02.glb&quot;,
+      &quot;bytes&quot;: 60951540,
+      &quot;meshes&quot;: 1,
+      &quot;materials&quot;: 9,
+      &quot;textures&quot;: 18,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 50372,
+      &quot;mesh_instances&quot;: 1,
+      &quot;expanded_triangles&quot;: 50372,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_02&quot;,
+          &quot;id&quot;: &quot;0000cb868a28f0540e4f7a9daef34d5c2aea91596d2b1f905ecbccd09ae75df3&quot;,
+          &quot;triangles&quot;: 50372,
+          &quot;vertices&quot;: 151116,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;a293742e5c8a778c94a2b3c61e6335afb97fe1d25b14a7c6a5a09a71410f6728&quot;,
+        &quot;29e0621480ab7c786b3241bb410e1b715fa38e641ed4ac222edd640273f76f8d&quot;,
+        &quot;281e38e566c12e1e01e16550b09dbe17ce36db5db29f5f5d7a296b3979548f40&quot;,
+        &quot;460823a6e57ddd8e8d22ea93e718749b52c2149ea5b70b25f44add80e3df9d0d&quot;,
+        &quot;c39cc825edb367a9a1de0483a4390079c9c0af30aa6e34503d9c54a76f5cdbe1&quot;,
+        &quot;5b2eb31cce1eddfe27698b570bf13a180d58d4645f7b32520f29e3a5031c600c&quot;,
+        &quot;0d7fb46fdd419208206088627b9491de6423d1f262ffdbb685164f25082a3c1e&quot;,
+        &quot;bcee4a2d77d798b33d75c68f17e20e404a22e40373eb1565bfecbf4ee5330906&quot;,
+        &quot;395f7f48e10afabe0a8731d81b62225f2f36792142724b09950900a3c37d1a01&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;281e307464c5c128a0d2b42a758dafc5c502bda636eec66d8a9a340c01f8036b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d2e951d2af77af85e46e07b8a2d46dbdd7f3749d648ea4821c616a2a4f55a8a7&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;2c0085613102d6357fd7e85fe619777fb1bd356858a86e81be6a206cb7e6382e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;d68ce96365683b2de3c6942c9af77538e20b63c6bd82b4a21fff6504a334bb12&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        0.181724,
+        0.176861,
+        0.129783
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [
+        &quot;KHR_materials_specular&quot;
+      ],
+      &quot;includes_lods&quot;: false
+    },
+    {
+      &quot;file&quot;: &quot;SM_SDTree_LeafyTwig_03.glb&quot;,
+      &quot;bytes&quot;: 51960284,
+      &quot;meshes&quot;: 1,
+      &quot;materials&quot;: 7,
+      &quot;textures&quot;: 14,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 50284,
+      &quot;mesh_instances&quot;: 1,
+      &quot;expanded_triangles&quot;: 50284,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_03&quot;,
+          &quot;id&quot;: &quot;f9b71eef888e2329e93a1e4a1624b2c43a7088309633998fd99a46420f259ada&quot;,
+          &quot;triangles&quot;: 50284,
+          &quot;vertices&quot;: 150852,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;47ae5e0796c976f92072d864651002007463614822a8e60a4399f619407bfd65&quot;,
+        &quot;1105b508e3b1188cc991df1f76cf3eb0033eae9c926cb922ba993b2045f4d4f2&quot;,
+        &quot;8aabd3f06f9c593db3517d3f48b466b3df26ad1ac15c8bfc91bf01247cf855a0&quot;,
+        &quot;d5007f2f5226709ba85653e76990d72c4d8209f19e335a9008a05763087813da&quot;,
+        &quot;145892be22b146a8dd8334a36e735a0a1a3217290d06f022fc1abcaa7dd53883&quot;,
+        &quot;2ecdac78563947ef8e0a1c9ec21b7953e2c4ce668a06444728339e2b0589cf98&quot;,
+        &quot;f14c4652232960d7ffbccf4546eec5b77792e52cbfd9d84c08a4a79652d22548&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        0.200044,
+        0.19631,
+        0.19384
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [
+        &quot;KHR_materials_specular&quot;
+      ],
+      &quot;includes_lods&quot;: false
+    },
+    {
+      &quot;file&quot;: &quot;SM_SDTree_LeafyTwig_04.glb&quot;,
+      &quot;bytes&quot;: 53527692,
+      &quot;meshes&quot;: 1,
+      &quot;materials&quot;: 7,
+      &quot;textures&quot;: 14,
+      &quot;alpha_mask_materials&quot;: 0,
+      &quot;triangles&quot;: 65444,
+      &quot;mesh_instances&quot;: 1,
+      &quot;expanded_triangles&quot;: 65444,
+      &quot;mesh_details&quot;: [
+        {
+          &quot;asset&quot;: &quot;SM_SDTree_LeafyTwig_04&quot;,
+          &quot;id&quot;: &quot;3b4464a6270cc343a2551272ad59b8fe415f70a8b46c172c8cbc15a1bd2c2ed6&quot;,
+          &quot;triangles&quot;: 65444,
+          &quot;vertices&quot;: 196332,
+          &quot;uv_channels&quot;: 1,
+          &quot;vertex_colors&quot;: false
+        }
+      ],
+      &quot;material_ids&quot;: [
+        &quot;bd1222c101d345c5e7b059bc4f72a462e43e6e49780e7e207a3b625fdbc7542c&quot;,
+        &quot;ce5ca0a987e687c5ddd29fe596bf2c5fc48367130fd7e5bba285f723e35b8468&quot;,
+        &quot;ced4c3f1576fa1e1dc1f2f788f232c58f69460a8c57568747561b31078954ea8&quot;,
+        &quot;79c8819dde5d06b1bfd9e5d72c1590276db8edb37dfe50f63d2ac335592b05a5&quot;,
+        &quot;8dc24ac9c1875703126c04d1f5a0f39372e605544ca721dc2642fdbef5c1c061&quot;,
+        &quot;437f91c8589effce3f68aa8bfe44b0ad3f0e2268a3f114cacf2d42ac2c376991&quot;,
+        &quot;b66a2deefbf5a23e9598560ddd8233c5d20ad8119bef3b1324b6b2cb8487c051&quot;
+      ],
+      &quot;images&quot;: [
+        {
+          &quot;id&quot;: &quot;b3ddc75be14e1dce9790cc4f5704eb2121b9151a28520b2c44395d007e53211d&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7315def8c2f5496a531068bb745a6f0911101c3207cf80121c50daf7de73e049&quot;,
+          &quot;width&quot;: 2048,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;3ca06e1d001f848be9aa5b240a8b5a925d6914b2e05cd8340caab2d93c40076b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;b8308b5f71c6d57bcdcbbe057db7cdeb414c538f6373543fc4d1c2876c60e46a&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;dfda7a54adc2a93e00492e4f4866968efe24cc6617c06c4ca2a3310d44cf5bf2&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;6f328765aceddb059d629a7ffd6b11f87635b6f68f9195f2189b020e24ff4e80&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;c1d3d494a382861e89d3650efb44617b6576973b38adc29cf99362989f24767b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1e3204489fa7267be5f2f0c6a4998522b1699dc0f1911cafca6bd436414f19e9&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;69b202da716db89edfdac761aba126caeec7698aa4bcd2fcf951c80caedd7231&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;ddc8306aa9d44f58df4603858b22716d303ddd76c48b00671a83252966de76d3&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;8c0afc24d4a37bb064c192a9a35579c01f76fb1f4f52762e4d7ce0dfb0c80358&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;fcd6e0c881da805c456de3c77da76b9681d0d49eb9fb2f1903c3f833d4c7171b&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;1ea2f4ec9bc51b6d2e31b3e943322fed2ad51fd1a4f504a04cbc0461f9c652f0&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        },
+        {
+          &quot;id&quot;: &quot;7247fd722c09d7b6fb2e28040d7f3a4a161884d6339573450cf1138010e78d5e&quot;,
+          &quot;width&quot;: 1024,
+          &quot;height&quot;: 2048
+        }
+      ],
+      &quot;dimensions_m&quot;: [
+        0.225041,
+        0.217404,
+        0.221533
+      ],
+      &quot;tracks&quot;: 0,
+      &quot;animated&quot;: false,
+      &quot;rigged&quot;: false,
+      &quot;scale_animation&quot;: false,
+      &quot;rigid_animation&quot;: false,
+      &quot;extensions&quot;: [
+        &quot;KHR_materials_specular&quot;
+      ],
+      &quot;includes_lods&quot;: false
+    }
+  ]
+}</pre></html>

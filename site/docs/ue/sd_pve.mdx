@@ -1,0 +1,677 @@
+---
+title: "[Plugin]SD_PVE"
+sidebar_label: "[Plugin]SD_PVE"
+sidebar_position: 1
+description: "Build an editable Unreal Engine PVE tree from a photograph or mask. A hands-on guide to SD_PVE 0.3.9, its controls, and its asset and gallery exports."
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+# Species Driven PVE [UE Plugin]
+
+SD_PVE turns a tree photograph into an editable **Procedural Vegetation Editor (PVE)** graph in Unreal Engine. You trace the visible wood, decide which branches connect, give the tree a physical height and build its 3D centerlines. The native graph then supplies bark, foliage and optional wind. The walkthrough uses **SD_PVE 0.3.9 on Windows with UE 5.8**. The walnut screenshots follow a real photograph. The smaller offline exercise gives you a repeatable first result.
+
+## Quick start with the supplied tree
+
+1. Close the target editor. Open the folder containing your `.uproject`. Create a `Plugins` directory there if needed, then extract the SD_PVE source ZIP so the descriptor is at `Plugins/SD_PVE/SD_PVE.uplugin`. Compile the project's **Development Editor / Win64** target with the UE C++ toolchain, or allow the editor to rebuild the module when prompted. A precompiled installation requires a matching engine build.
+2. In **Edit → Plugins**, enable **Species Driven PVE** and restart. Open **Window → Species Driven PVE (SD_PVE)**. The plugin uses Procedural Vegetation Editor, PCG, Geometry Scripting, glTF Exporter, Python Editor Script Plugin and Editor Scripting Utilities. DX12 / SM6 was used for the native graph and gallery tests.
+3. Create the independent Python environment described below. Choose **MASK** under **AI & Runtime → SAM Segmentation → SAM Runtime → Backend** and set **Runtime Python**. Under **2A. Local SAM → Segmentation → Prepared Mask**, choose the supplied `Docs/ReviewExample/Tree_Mask.png`.
+4. In **1. Reference & Image Editor**, click **Load photo...** for `Docs/ReviewExample/Tree_Reference.png`. Click **Mark photo root**, then the trunk base, near pixel (316, 680) on this 640 × 720 example. If loading a new photograph cleared an earlier input, check **Prepared Mask** again.
+5. Run **Local SAM / Mask → Extract Nodes + Edges**. In **3. Topology → Whole-tree reconstruction**, click **Analyze + preview whole tree** and inspect **Show reconstructed tree**. Click **Accept reconstruction (Undo)**. If the hierarchy still needs attention, set the endpoint with **Set topology root** and run **Validate + recompute hierarchy**.
+6. In **4. Shape & Build 3D Centerlines**, enter **8 m** for **Tree height in photo (m)** and choose **3D hierarchical random (LeafWeaver)**. Click **Review 3D inputs**, wait until ready, then **Build 3D Centerlines**. Click **Focus in viewport**. The supplied example produced **15 branches** in the verified build.
+7. In **5. PVE Nodes**, choose **Measure accepted axes**. Under **Create a new PVE tree**, keep **Preserve reconstructed skeleton** on, choose a destination such as `/Game/SDPVEReview` and click **Create PVE tree**. Click **Open last created graph** and **Force Regen** in the native editor. Add a Twig mesh to the Palette when you want a leafy variant.
+8. For a first export, give the bare tree a bark material, select the saved graph in **6. Fab**, choose **GLB**, and clear **Include Leafy variant** and **Generate turntable videos (MP4)**. Generate the package, open its folder and inspect the **Overview** map and **Gallery/Images**.
+
+**Example inputs.** The two PNGs below have identical image coordinates. Use the original files at their native resolution. The mask's white pixels indicate woody tissue. [Reference image](./img/sd_pve/Tree_Reference.png) · [Aligned binary mask](./img/sd_pve/Tree_Mask.png)
+
+![SD_PVE authoring panel with six workflow sections and the canvas toolbar](./img/sd_pve/001.webp)
+
+## AI & Runtime
+
+### Configure the independent worker
+
+Run these commands in PowerShell from the installed **SD_PVE** folder. The resulting interpreter handles the image and geometry jobs. Unreal's embedded Python handles editor automation.
+
+```powershell
+py -3.12 -m venv "$env:LOCALAPPDATA/SD_PVE/venv"
+& "$env:LOCALAPPDATA/SD_PVE/venv/Scripts/python.exe" -m pip install -r .\Docs\requirements-core.txt
+```
+
+Set **Runtime Python** to the full path of that environment's `Scripts/python.exe`. The core packages are NumPy, SciPy and Pillow. A prepared mask lets you complete the offline exercise without model downloads, a CUDA GPU or cloud credentials.
+
+| Backend | Supply | First operation |
+| --- | --- | --- |
+| MASK | An aligned, white-on-black image in **Prepared Mask** | Run local extraction. Change brush and crop marks if the outline needs correction. |
+| SAM31 | The local SAM 3.1 source or importable package, its checkpoint and a compatible CUDA environment | Trace **Freehand** around the tree, add concepts and exemplar boxes, then run whole-tree extraction. |
+| SAM2 | A local Transformers-compatible SAM 2 model directory with processor and weights | Place positive and negative point prompts on the photograph, then run local extraction. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Backend | SAM31 | Choose SAM 3.1 for text and exemplar boxes, SAM 2 for point prompts, or Existing Binary Mask for a prepared mask. |
+| Runtime Python | empty | Select the python.exe from the local environment that contains SD_PVE and SAM dependencies. |
+| Model Path | empty | Enter the local directory containing the selected SAM model weights. SAM 3.1 also accepts the checkpoint file directly. |
+| SAM Source | empty | Select the folder that contains the sam3 package. Leave it empty if the selected Python can already import SAM 3.1. |
+
+For **SAM31**, expand **Install SAM 3.1**. Its links open **Meta SAM installation guide**, **Python for Windows**, **CUDA PyTorch**, **Download SAM source ZIP**, **Download SAM 3.1 weights**, **Triton for Windows** and **Open requirements-core.txt**. The plugin's development setup used Python 3.12.10, SAM revision `2345a4a`, PyTorch 2.10.0, torchvision 0.25.0, CUDA 12.8 and Windows Triton 3.6. Obtain model access and download `sam3.1_multiplex.pt`. In the SAM environment, install SAM and its compatible dependencies first, then install the plugin's core requirements without `--upgrade`. Set **SAM Source** to the parent of the `sam3` package. Set **Model Path** to the checkpoint or its containing folder. A successful runtime check verifies the configured paths and imports. Run extraction on an image to test inference.
+
+| Control | Action |
+| --- | --- |
+| Check local SAM runtime | Check the selected backend's local files and Python dependencies. SAM backends also report CUDA availability. |
+| Check Vision APIs & SAM | Load the DeepSeek and OpenAI model lists with their saved keys, then check the selected local SAM backend. |
+
+### Connect a vision provider
+
+Select **DeepSeek** or **OpenAI** in **Provider for vision jobs**. Expand that provider's own section for its key, model, reasoning effort and token reserve. The two configurations are independent. The masked **API key** input accepts Enter to save. The plugin uses Windows Credential Manager and also recognizes the provider's API-key environment variable. API actions use the selected provider's account and may incur charges. Read each action's description to see whether it sends a photo, detail crops, measurements or filenames.
+
+| Control | Action |
+| --- | --- |
+| Save key & load models | Store the entered credential in Windows Credential Manager, then fetch compatible models for this provider. |
+| Refresh models | Fetch the current list of compatible models using the saved credential. |
+| Test vision API | Send a small generated test image to verify that the configured model accepts images. |
+
+| Field | How to choose |
+| --- | --- |
+| Model | **Auto (latest)** follows the compatible models found for your account. Pick a listed model to repeat a workflow with that explicit selection. Refresh if the previously selected model disappears. |
+| Effort | **Model default** uses the provider preset. The panel enables the levels the selected model supports, from **none** through higher reasoning settings. |
+| Reasoning token reserve | Allocates extra response capacity when reasoning and visible output share a model limit. Use the slider's displayed token count and limit. **Not used** means the current choice has no applicable reserve. |
+
+![Runtime panel showing separate provider, model, effort and local SAM settings](./img/sd_pve/002.webp)
+
+## Step 1 · Mark the reference photograph
+
+Choose a photograph where you can follow the trunk through the canopy. Load it, mark the root at the ground, then draw the cyan search boundary around the entire tree. Include the spaces between branches. On a leafy photograph, add several small boxes over visible bark and one over a representative unwanted patch before extraction. Zoom in to separate a fine branch from the sky.
+
+![Loaded walnut photograph before defining the tree search area](./img/sd_pve/003.webp)
+
+![Closed tree search boundary around the trunk and crown](./img/sd_pve/004.webp)
+
+| Control | Action |
+| --- | --- |
+| Load photo... | Choose the reference image used for marking, segmentation, and branch reconstruction. |
+| Clear region | Remove the drawn search boundaries and the areas subtracted with Erase area. Undo restores the previous region. |
+| Clear boxes | Remove positive and negative SAM 3.1 exemplar rectangles so you can draw new examples. |
+| Clear all marks | Clear all image marks, including the root, guides, and crop. Undo restores the previous marks. |
+| Mark photo root | Mark the trunk base in the photograph so the next extraction can find a nearby root endpoint. |
+| Freehand | Drag around the whole tree, including canopy gaps. Release to close the boundary. Additional outlines extend the area searched by multiscale extraction. |
+| Erase area | Drag a closed outline over an area you want to subtract from the tree search region. |
+| Ignore region | Drag a rectangle around an inset or other image area to exclude from the resulting mask. |
+| SAM 3.1 box + | With SAM 3.1, drag small rectangles around representative bark or visible branch segments. For leafy trees, start with two or three positive examples. |
+| SAM 3.1 box - | With SAM 3.1, drag a rectangle around a representative leaf or background patch to discourage matching it. |
+| SAM 2 point + | With SAM 2, click a pixel that belongs to the branch or stem you want to include. |
+| SAM 2 point - | With SAM 2, click background or other pixels that the mask should exclude. |
+| Mask + brush | Drag over missed branch pixels to include them the next time the mask is processed. |
+| Mask - brush | Drag over unwanted pixels to remove them the next time the mask is processed. |
+| Crop | Click two opposite corners to clip the resulting mask to a rectangle. |
+| Select / delete mark | Click an image mark to highlight it, then press Delete. Click the same spot again to cycle overlapping marks. |
+| Select / delete stroke | Select an individual Mask + or Mask - stroke, then press Delete. Click again to cycle through overlapping strokes. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Brush Radius | 0.004 · 0.001–0.05 | Set the size of the mask add and erase brushes. The radius is a fraction of the image height. |
+
+### Canvas navigation, inspection and recovery
+
+Use the wheel to zoom and drag the middle mouse button to pan. **Enter** finishes a point-by-point path, **Backspace** removes the last point of an unfinished path, and **Esc** cancels the current stroke or selection. **Delete** acts on the selected mark, brush stroke or lassoed edges in the corresponding tool.
+
+| Control | Action |
+| --- | --- |
+| Navigate | Exit the active canvas tool to browse the image. Save or cancel a pending guide before switching. |
+| Fit | Reset zoom and pan to fit the image inside the canvas. |
+| Photo / mask | Switch between the reference photo and the most recent segmentation mask. |
+| White centerline view | Toggle a white background for inspecting the branch centerlines. |
+| Labels | Show or hide node and edge IDs in the canvas. |
+| Brush strokes | Show or hide mask brush strokes while keeping the brush corrections. |
+| Highlight inferred | Highlight connections inferred during reconstruction so you can distinguish them from observed branches. |
+| Reset all results / redraw | Save a recovery copy, then clear the current drawing and generated results after confirmation. |
+| Undo reset | Restore the session saved before the latest reset. |
+| Export centerlines SVG + JSON | Save the current centerline view as SVG and export the corresponding branch data as JSON. |
+| Cancel job | Stop the running operation and keep the previously accepted graph and assets. |
+
+The panel saves working state under the project's `Saved/SD_PVE` directory. Before experimenting with a different root or guide hierarchy, export a named **topology / session JSON** in Step 3. Keep the source photo and mask with it for later editing. **Export centerlines SVG + JSON** captures the current axes for inspection, including a displayed reconstruction or smoothing preview.
+
+## Step 2 · Extract visible branches
+
+### Local segmentation and fine detail
+
+Use **Local SAM / Mask** for a first trace. Use **Whole tree** with SAM31 on a large crown, where branching detail occupies only a few pixels in the full photograph. Compare the mask against the photo at the base, a major fork and a canopy tip. Where an entire limb is missing, add evidence before increasing fine-detail retention. Where sky texture or foliage creates false branches, inspect negative prompts and the search boundary.
+
+![Local segmentation controls and extracted axes on the walnut photograph](./img/sd_pve/005.webp)
+
+| Control | Action |
+| --- | --- |
+| Whole tree: multiscale → Nodes + Edges | Run SAM 3.1 within a closed tree search region. Merge overlapping crops at several scales before tracing axes. |
+| Add tree trunk and retry Whole tree | Append tree trunk to Concepts and rerun Whole tree using the current search region and settings. |
+| Local SAM / Mask → Extract Nodes + Edges | Build an editable branch graph using the selected backend and current marks. Rerun extraction after changing the SAM prompts. |
+| Fine branches: recover photo detail + extract | Use the cached base mask when available, recover fine connected ridges from the photo, and reapply brush and crop edits before tracing axes. Check the result for background lines. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Concepts | tree branch\ntree trunk | Enter one target description per line. For whole trees, include tree branch and tree trunk on separate lines. |
+| Exclude Concepts | empty | Enter one unwanted concept per line. SAM 3.1 subtracts these matches from the positive mask. |
+| Confidence | 0.35 · 0.05–0.95 | Set the SAM 3.1 match threshold from 0.05 to 0.95. Higher values reject weak detections. Rerun SAM extraction after changing it. |
+| Analysis Size | 1024 · 256–2048 | Cap the analysis image's long edge at 256 to 2048 pixels. Images smaller than the cap keep their original resolution. |
+| Prune Pixels | 4 · 0–30 | Trim terminal skeleton edges shorter than this many analysis pixels. Range 0 to 30. Zero disables regular length pruning. Oversized graphs can still trigger reported cleanup. |
+| Min Component | 8 · 1–2000 | Discard isolated connected mask regions smaller than this area, measured in analysis pixels, before tracing the skeleton. Range 1 to 2000. |
+| Prepared Mask | empty | Choose an aligned image with white foreground and black background for Existing Binary Mask mode. |
+| Suppress bark spurs | on | Remove short skeleton stubs contained within local thick-stem width. Keeps long thin twigs, root endpoints, manual mask additions and guides. Disable to compare ambiguous short branch stubs. The source mask is retained. |
+| Recover fine branches from photograph | off | Also recover connected dark ridges from the photo during fresh extraction. The Fine branches button runs this pass for its current job. |
+
+**Analysis pixels** refer to the resized analysis image. For example, increasing **Analysis Size** changes how much of the original photograph four pruning pixels cover. Keep this scale consistent when comparing pruning, width and smoothing settings. After changing prompts, run extraction again. After editing just the cached mask, Step 3 can remeasure widths on the graph you have already edited.
+
+### API assistance before and after SAM
+
+Before local segmentation, ask for exemplar boxes and inspect them on the photo. After segmentation, ask for connections with the current graph and corrected mask. The **Advanced** section can propose a coarse skeleton, refine it against the mask or recommend 3D settings. For each applicable proposal, **Show preview** overlays it and **Hide preview** removes the overlay. Only the corresponding **Use** or **Apply** control transfers it to the working data.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Species Notes | empty | Describe the species or visible traits to give the selected vision API more context. |
+
+| Control | Action |
+| --- | --- |
+| Propose SAM boxes | Ask the selected vision provider for bark examples, background examples, and regions to ignore before local segmentation. |
+| API + local SAM: Extract | Request exemplar guidance and run local SAM 3.1 with it to generate a branch graph in one step. |
+| Use boxes in Step 1 | Copy the proposed rectangles into the image editor so you can adjust them before running local extraction. |
+| Assess SAM connections | Ask the selected vision provider to inspect connections between existing axes and propose repairs for review. |
+| Apply repairs (Undo) | Apply the proposed repairs to the current topology. Undo restores the prior graph. |
+| Propose coarse draft | Request a sparse draft of the trunk and major branches from the reference photo. |
+| Refine draft with SAM mask | Use a current local mask to adjust a coarse API branch draft. |
+| Apply draft (Undo) | Replace the current editable topology with the draft. Undo restores the prior graph. |
+| Review topology for 3D | Ask the vision provider to review the photo and current graph and suggest layout, azimuth, and tilt for Step 4. |
+| Apply 3D shape settings | Apply the suggested layout, azimuth, and tilt from the API review before rebuilding centerlines. |
+
+## Step 3 · Build a rooted topology
+
+A pixel mask tells you where wood appears in the image. A rooted topology also records which branch supplies each child. At an apparent crossing, follow the visible direction on both sides and compare their widths. A foreground twig can cross the trunk without joining it.
+
+### Graph edits, anatomy and session files
+
+| Control | Action |
+| --- | --- |
+| Set topology root | Choose an endpoint of the existing axis graph. Use Mark photo root in Step 1 before extracting. |
+| Undo topology / mark edit | Restore the graph, marks and mask from before the last edit. |
+| Remove by ID | Remove exactly the specified edge. Use Undo to restore it. |
+| Validate + recompute hierarchy | Report cycles and disconnected components, then compute hierarchy on a valid rooted tree. |
+| Keep root component (Undo) | Remove graph components that are disconnected from the root. |
+| Export topology / session JSON... | Save the editable topology, source references and session settings to JSON. |
+| Import topology / session JSON... | Load authored topology or restore a saved SD_PVE session. |
+| Draw / Connect | Click points along one branch centerline, then press Enter to add the path and connect it to nearby axes. |
+| Delete edge | Click near the graph edge you want to remove. Undo restores the edge. |
+| Lasso delete | Drag to select edges inside or touching the outline. Release to preview, then press Delete. Undo restores the whole batch. |
+| Main axis | On a connected, rooted graph, click an edge to toggle its main-axis preference. |
+| Leaf socket | Toggle a leaf attachment at an endpoint. Axis optimization protects this point. |
+| Wood | Classify the chosen edge as woody tissue in the topology data. |
+| Petiole | Classify the chosen edge as a leaf stalk in the topology data. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Fork Levels | off | Each fork advances every child by one level. Otherwise main-axis continuation retains its level. |
+
+Use the **Edge ID** box with **Labels** to target crowded geometry directly. **Main axis** marks a preferred continuation through a fork. With **Fork Levels** off, a continuation can retain its parent's level while a lateral branch advances. With it on, every child advances. **Keep root component** removes disconnected pieces, so connect any real limbs you want to preserve first.
+
+### Guides and parent relationships
+
+Draw the trunk first at **level 0**, from the base toward the tip. For a primary limb, set **New Guide Level** to **1** and start at its attachment to the trunk. Draw a level-2 guide from the corresponding level-1 limb. At a crowded fork, use the guide table to verify the parent ID before rebuilding. A pending stroke can be saved after correcting its level.
+
+![Walnut trunk and limb guides with the guide ID, level and parent table](./img/sd_pve/006.webp)
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| New Guide Level | 0 · 0–20 | Level for the next stroke: 0 for trunk, 1 for first-order branches, and so on. Edit existing guides in the list. |
+| Guide Opacity | 0.5 · 0.05–1 | Set how opaque newly drawn guide strokes appear on the canvas. |
+| Lock Guide | on | Keep the new guide curve fixed when reconstruction uses drawn guide axes. |
+
+| Control | Action |
+| --- | --- |
+| Freehand guide | Drag from the base to the tip of the guide and release to save. |
+| Polyline guide | Click points from the base to the tip of the guide, then press Enter to save. |
+| Clear guides (Undo) | Remove all guides. Use Undo topology / mark edit to restore them. |
+| Save pending guide | Retry the visible stroke after correcting its level. |
+| Select guides in image | Left-click a guide to select its row. Right-click for details and deletion. |
+| Auto-match parents (Undo) | Apply nearby parent suggestions to all highlighted guides that have a match. |
+| Apply level / parent (Undo) | Save the edited hierarchy and update descendant levels. Undo restores the previous hierarchy. |
+| Use suggested parent (Undo) | Apply the nearby parent suggested for this guide. |
+| Relationships... | View this guide's parent chain and descendants as a node-and-link diagram. |
+| Delete guide... | Choose whether to delete only the selected guide or also its descendants. |
+| Close | Return to the guide editor. |
+
+In **Width by level**, choose **Level**, enter **Width (px)** and press Enter to apply the display width to that level. In the selected row's editor, **Level** changes branch order and **Parent guide** takes the guide ID one level below it. **Parent check** reports missing, cyclic or ambiguous relationships. Right-click a guide for **Details and relationships...** or **Delete guide...**. In the delete dialog, **Yes** includes descendants, **No** removes only the selected guide and **Cancel** returns to editing. Check the surviving children's parent IDs.
+
+### Measure actual width and investigate crossings
+
+| Control | Action |
+| --- | --- |
+| Rebuild mask + widths (keep topology) | Reapply brush, crop, and region edits to the cached base mask, then measure widths on the current axes. |
+| Measure axis widths | Measure diameters perpendicular to the current axes and show the SAM pixel overlay. |
+| Show / hide SAM pixels | Toggle the measured mask overlay in the canvas. |
+| Show / hide diameters | Toggle diameter labels and amber caution markers on the measured axes. Zoom in to inspect nearby samples. |
+
+![Perpendicular diameter measurements overlaid on the reference tree](./img/sd_pve/007.webp)
+
+Zoom in before interpreting labels. A width in analysis pixels is the apparent diameter across the visible mask. Dense crossings can form one wide silhouette. Amber markers flag samples for inspection. Compare the same branch above and below the crossing. If the foreground mask is wrong, use a brush and **Rebuild mask + widths (keep topology)**. If the parent is wrong, repair the connection. Step 5 also offers a local thickness filter for residual diameter spikes.
+
+### Whole-tree reconstruction and local repair
+
+Choose **Use drawn guide axes** when the drawn curves should define branches. Choose **Reference trends (keep original axes)** when an extracted limb is visible and the guide should steer continuity and parent selection through noisy areas. Mark the guides and their parents first. Preview the changes and inspect the trunk, then the first two orders of limbs, before accepting.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Guide Usage | Use drawn guide axes | Use drawn guide axes: insert the drawn curves as branches. Reference trends: prioritize whole-guide observed routes and their parents, fill missing intervals even beyond Connection Distance, and retain extracted shapes. Guide curves never replace observed axes. |
+| Image Fidelity | 0.65 · 0–1 | Increase this to make reconstruction follow the observed mask and axes more closely. |
+| Fine Branch Retention | 0.65 · 0–1 | Increase this to retain more small branch components during reconstruction. |
+| Connection Distance | 0.08 · 0.005–0.5 | Maximum unguided connection distance as a fraction of the longer image side. Whole-guide routes in Reference trends mode can exceed it when observed endpoints follow the same guide or its explicit parent. |
+
+| Control | Action |
+| --- | --- |
+| Analyze + preview whole tree | Run reconstruction and show a preview. The trunk guide start sets the root in drawn-axes mode and locates an extracted root endpoint in Reference trends mode. |
+| Show reconstructed tree | Show the proposed connected graph for inspection. |
+| Show original + changes | Show the original graph with proposed additions and removals. |
+| Accept reconstruction (Undo) | Replace the editable graph with the preview. Undo restores the old graph. |
+
+![Whole-tree reconstruction preview showing proposed connections on the walnut](./img/sd_pve/008.webp)
+
+For a mostly correct tree, use **Connection repairs** on the existing graph. In the individual proposal dropdown, choose a repair to see its location and explanation. Magenta indicates a proposed connection and red a proposed removal. A batch applies all proposals shown. With individual repair, inspect the new list after each acceptance.
+
+| Control | Action |
+| --- | --- |
+| Analyze automatic repairs | With a topology root set, preview short, well-aligned gaps and tiny skeleton loops. |
+| Show automatic preview | Show proposed connections in magenta and proposed removals in red on the editable topology. |
+| Accept batch (Undo) | Apply all changes shown in the automatic preview. |
+| Inspect individual repairs | Find one-at-a-time proposals for the root, crossings, gaps and side-branch attachments. |
+| Accept selected repair (Undo) | Apply the selected repair and refresh the remaining proposals. |
+
+## Step 4 · Build and edit 3D centerlines
+
+A single view gives a silhouette. The tree height sets the metric scale, and layout supplies depth. Start with a known height, then compare front and side views. If a limb looks vertical from one direction, inspect its 3D shape and compare layouts with the same seed before editing a spline.
+
+| Control | Action |
+| --- | --- |
+| Review 3D inputs | Confirm the accepted topology, root, photo scale and layout inputs before building. |
+| Build 3D Centerlines | Build centreline geometry and branch radii from the reviewed inputs. |
+| Focus in viewport | Frame the current 3D centerlines. Restore their viewport actor if needed. |
+| Smooth 2D axes | Use the current smoothing settings on a copy of the 2D axes during Build. The editable axes stay as saved. |
+| Fitting, sampling and pruning | Run the fitting, sampling and pruning features enabled below. Clear this option to build with the input samples and full branch set. |
+
+![Reviewed inputs, layout and smoothing controls beside the mask and branch axes](./img/sd_pve/009.webp)
+
+### Scale, layout and branch radii
+
+| Layout | Use |
+| --- | --- |
+| Planar (diagnostic) | Check tracing, orientation and scale against the photograph. The skeleton stays in one plane before whole-tree tilt. |
+| 3D golden angle | Arrange branch orientations around their parent axes with a golden-angle distribution. Inspect the crown from the side. |
+| 3D hierarchical random (LeafWeaver) | Use repeatable parent-based rotations. Change the seed for a different realization, then compare crown balance and photo silhouette. |
+| 3D from aligned relative depth map | Supply a grayscale depth map of the same photograph and aspect ratio. Use **Depth Bright Near** to match the map convention and **Depth Span** to set the depth range. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Tree height in photo (m) | 10 · 0.001–100 m | Known or estimated tree height from Root to canopy top. Uses Tree region top when available, otherwise the highest extracted axis. 10 m is an editable starting value, not an estimate from the photo. |
+| Layout | 3D hierarchical random | Choose how the 2D branch axes are laid out in 3D. Relative-depth mode uses a separate aligned depth image. |
+| Azimuth | 360 · 0–360 deg | Set the angular range available for rotating branches around their parents. |
+| Photo silhouette influence | 0.35 · 0–1 | Soft preference for this tree's observed elevation when choosing parent-axis rotations. Higher values favor the photo. Lengths, branch curvature and local fork angles remain unchanged. A volumetric tree cannot keep the exact planar projection without stretching branches. |
+| 3D rotation strength | 1 · 0–1 | 0 is planar. 1 allows full parent-axis rotations. Rotates entire branches without scaling or stretching. Crown dimensions follow the current specimen's branch lengths and orientations. |
+| Crown balance | 1 · 0–1 | Distribute whole branch subtrees around the trunk using crown occupancy across directions and height bands. 0 uses local rotations only. 1 enables full balancing. Preserves lengths, bends, fork angles and attachments. Inferred depth changes the photo projection. |
+| Whole-tree tilt | 0 · 0–90 deg | Lean the completed tree toward the right of the photograph by rotating about the root. Zero keeps the source orientation. |
+| Seed | 42 · min 0 | Use the same seed to reproduce the branch orientations from the same inputs. |
+| Depth Map | empty | Aligned raw grayscale relative depth image from an external estimator such as Depth Anything. Same photo/aspect ratio, no color map. This plugin does not download a depth model. |
+| Depth Span | 0.3 · 0.001–2 | Depth range as a fraction of tree height. Relative maps do not determine metric depth. |
+| Depth Bright Near | on | Enable for inverse-depth maps where brighter means closer, including Depth Anything relative output. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Minimum Radius | 0.0005 · 0.00001–1 m | Set the smallest allowed exported branch radius in metres, including after taper. |
+| Radius Scale | 1 · 0.01–10 | Multiply the current SAM-derived or stored radii before exporting centerlines. |
+| Tip Taper | 0.7 · 0.01–1 | Multiply the tip's input radius by this factor, blending from 1 at the base. Use 1 to keep the existing radius profile. |
+
+The parameter tables use the declared units. For example, a minimum radius of 0.0005 m equals 0.05 cm in an editor displaying centimetres. **Radius** is half the measured **diameter**. Raising **Radius Scale** affects the entire tree, so inspect individual width outliers first.
+
+### Smooth, fit, sample and prune
+
+For a gently curved scaffold, zoom in and compare **Show original axes** with **Show smooth preview**. Start with a small offset limit. Raise the range only until the pixel-scale zigzags disappear. Root, junctions, endpoints and locked axes anchor the edit. To bake a preview into the editable graph, apply it once and clear **Smooth 2D axes** during the next build if a second pass would flatten the curve.
+
+| Setting | Initial value / limits | Effect |
+| --- | --- | --- |
+| Strength | 0.5 · 0–1 | 0 preserves the current lines. 1 applies the full smoothing result. |
+| Smooth range (px) | 6 · 0.5–30 | Smoothing range in analysis-image pixels. Larger values remove broader bends. |
+| Max offset (px) | 3 · 0.1–30 | Maximum displacement from the current axis in analysis-image pixels. |
+
+| Control | Action |
+| --- | --- |
+| Preview smooth axes | Compute an edit preview from the current graph and smoothing settings. |
+| Show original axes | Return the canvas to the branch curves before smoothing. |
+| Show smooth preview | Display the latest proposed smoothing in the canvas for comparison. |
+| Apply smoothed axes (Undo) | Save the preview as editable 2D axes. Clear Smooth 2D axes before building if you want to use these curves without a further pass. Undo restores the previous curves. |
+| Undo last topology / smoothing edit | Roll back the latest graph edit or accepted smoothing. |
+
+**Fitting, sampling and pruning** is the master build switch for the next three groups. Fit tolerance is measured in analysis pixels. Sampling uses physical distances and a separate radius error. The pruning thresholds remove whole terminal branches or higher-order subtrees in the export.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Fit cubic centerlines | on | Fit the traced axes with bounded cubic curves while preserving branch attachments. |
+| Fit tolerance (analysis px) | 1 · 0.05–10 | Set the maximum cubic fit error relative to the input axis geometry. Export sampling has a separate scene-unit deviation setting. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Optimize exported axis nodes | on | Enable export sampling to optimize the number of 3D branch axis points. |
+| Collapse ordinary intermediate nodes | on | Allow degree-two graph nodes to be removed within the spacing / curve / radius limits. Retained branch attachments, endpoints and hand-authored anchors stay exact. The editable 2D topology is unchanged. |
+| Scale spacing with tree height | on | Scales spacing and deviation by tree height / 10 m. Defaults are a sampling reference only. All topology comes from the current tree. |
+| Node spacing reference | 25 · 2–200 cm | Maximum arc interval between optional samples. When height scaling is enabled, this is the value at 10 m tree height. Retained forks, authored anchors and error bounds take priority. |
+| Curve deviation reference | 1.5 · 0.1–10 cm | Maximum deviation of removed samples from the simplified axis. Scaled with tree height when enabled. Smaller values preserve more detail. |
+| Radius deviation (%) | 12 · 0.1–100 | Allowed radius interpolation error as a percentage of each branch's maximum radius, with a 0.05 cm minimum tolerance. Increase to avoid retaining nodes just for mask-width noise. Retained sample radii are unchanged. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Prune fine branches on export | off | Remove terminal branches by length or radius, and subtrees above the maximum order. Only the rebuilt 3D export changes. The source topology remains editable. Trunk, manual / guide / marked main branches and their ancestors are always kept. |
+| Minimum terminal branch length | 20 · 0–200 cm | Remove terminal axes shorter than this physical length, working inward from the tips. Zero disables the length test. Not scaled with tree height. |
+| Minimum terminal branch radius | 0.3 · 0–5 cm | Remove terminal axes whose maximum radius, excluding the shared parent root sample, is below this physical radius. Length OR radius may remove an axis. Zero disables the radius test. This is radius, not diameter. |
+| Maximum retained branch order | 63 · 0–63 | Trunk = 0, primary branches = 1. Remove higher orders unless needed to preserve a manual / guide / marked main branch. 63 keeps all supported orders. Lower values simplify the crown more strongly. |
+
+### Manual 3D axis editing
+
+![Editable centerline splines framed in the Unreal level viewport](./img/sd_pve/010.webp)
+
+Expand **After building → Manual 3D axis editing**. Start the spline editor, enter the zero-based **branch index**, and select the branch. The readout gives the branch ID and level. Click a spline point in the level viewport. **W** moves it, **E** rotates it and **R** adjusts its radius. Compare the parent and child after moving a fork, then apply your edits in the panel.
+
+| Control | Action |
+| --- | --- |
+| Start / reset spline editing from accepted axes | Populate editable splines from the current 3D centerlines, replacing pending spline edits. |
+| Select this branch for viewport editing | In the level viewport, select an existing spline point. Use W to move, E to rotate, or R to adjust the radius. |
+| Apply edited axes | Commit the edits shown in the viewport, keeping shared junctions connected. |
+| Undo last accepted axis edit / PVE import | Restore the axes and preview data saved before the last accepted spline edit or PVE import. |
+| Edit node only | Move the shared junction and its adjacent segments. The remaining child points stay in place. |
+| Move / rotate child branches | Carry the full subtree attached at this junction when moving or rotating the point. |
+
+### Add procedural branch density
+
+Density fills gaps in a sparse reconstruction using branch patterns from the accepted 3D tree. Preview with a fixed seed. Start with the observed scaffold and a small budget, then add terminal generations and check the size of the shoots. **Show original 3D** changes the display. **Restore original 3D build** restores the underlying accepted axes and recipe after an applied density change.
+
+| Control | Action |
+| --- | --- |
+| API: learn all branch levels + suggest growth | Analyze the photo and observed 3D branches with the selected vision API to propose density by branch level. |
+| New random seed + preview | Choose a new random seed and rebuild the density preview with a different branch distribution. |
+| Preview 3D branch density | Generate a temporary set of added axes from the accepted base using the current density and variation settings. |
+| Show original 3D | Show the accepted centerlines before the density changes for comparison. |
+| Show density preview | Display the latest generated branch-density preview without applying it. |
+| Apply density to centerlines + PVE settings | Accept the previewed axes and update the PVE recipe to match. |
+| Restore original 3D build | Restore the accepted centerlines and recipe from before density was applied. |
+
+| Setting | Initial value / limits | Effect |
+| --- | --- | --- |
+| Whole-tree added density | 1 · 0–4 | 0 adds none. 1 targets roughly 100 percent more branches per measured level before budgets and crown limits. |
+| Natural variation | 0.35 · 0–1 | Varies sampled length, angle, attachment and smooth bending. Same seed reproduces the result. |
+| Extra fine generations | 2 · 0–3 | 0 fills measured levels only. 1 adds short thin shoots. 2 and 3 reserve budget for their finer offspring. Preview before Apply. |
+| Terminal twig density | 1 · 0–4 | Fine-shoot count multiplier within the total branch budget. 0 disables terminal shoots. |
+| Twig length (cm) | 18 · 3–60 | Reference first fine-generation length. Descendants are shorter and limited by their supplying branch. Editable estimate below the photo's resolved structure. |
+| Twig base diameter (mm) | 2 · 0.4–10 | Reference diameter, not radius. Fine shoots use millimetres, independently of the thick photo mask. Descendants taper further. Long hair-like axes remain bounded. |
+| Internode reference (m) | 0.35 · 0.05–2 | Spacing adjustment relative to the measured median. Per-level attachment distributions determine actual sites. |
+| New branch length scale | 1 · 0.1–2 | 1 preserves sampled length relationships. Scales each level relative to its donor and local parent. |
+| Axil angle (degrees) | 40 · 10–85 | Reference median: shifts measured per-level angles instead of imposing one angle on every branch. |
+| Spiral rotation (degrees) | 137.5 · 0–360 | Rotation between buds around the local parent axis. PVE Octastichous base is 135 degrees. AdditionalAngle is the difference. |
+| Child / parent radius | 0.28 · 0.08–0.6 | Base radius relative to parent at attachment. Tapers to the tip. This is a structural constraint, not PVE IncrementalRadius. |
+| Upward growth bias | 0.2 · 0–1 | Bends only new growth upward. Authored direction bias, not a measured gravity simulation. |
+| First parent order | 0 · 0–12 | 0 includes trunk above observed crown base. Raise only to deliberately exclude scaffold levels. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| New branch budget | 800 · 1–2000 | Limit how many new branches a density preview can generate. |
+| Density seed | 42 · min 0 | Set the random seed used to reproduce the generated branch distribution. |
+
+After an API analysis, each **Lₙ → Lₙ₊₁ density weight** slider (0.2–2.5) allocates part of the total new-branch budget to children of that parent order. The row reports a length factor, angle offset and confidence. Changing a weight invalidates the preview. Compare a new preview before applying.
+
+## Step 5 · Create a native PVE graph
+
+### Prepare a recipe and preview nodes
+
+Choose **Measure accepted axes** for a local starting point, or **Suggest with vision API** to use the reference image, measurements and species notes. Expand the node previews and inspect the values before creating the graph. With **Preserve reconstructed skeleton** enabled, the imported axes feed the Mesher directly. To see growth simulation affect the mesh, use the Grower path. Once the graph exists, **Open last created graph** takes you to UE's native PVE editor.
+
+![Step 5 with prepared measurements, native PVE node previews and a foliage palette](./img/sd_pve/011.webp)
+
+| Control | Action |
+| --- | --- |
+| Measure accepted axes | Measure geometry and load a local Growth proposal. |
+| Suggest with vision API | Send the reference photo, measurements and species notes to the selected vision provider. |
+| Create PVE tree | Create a PVE graph with the current settings and optional wind assets. |
+| Open last created graph | Open the most recently created SD_PVE graph. |
+| Open selected graph | Open the selected asset in the native PVE editor. |
+| Refresh node list | Reload available nodes after editing the graph. |
+| Copy prepared settings | Load matching values into the selected node's editable preview. |
+| Reload from selected node | Replace the editable copy with the current node values. |
+| Apply to selected node (Undo) | Write the editable preview to this exact node. Ctrl+Z restores the previous values. |
+| Load axes for manual editing | Bring the selected graph's axes into Step 4. |
+| Write accepted axes (Undo) | Replace the selected graph's Growth Data Loader axes with the accepted 3D centerlines. |
+| Repair junctions (Undo) | Repair branch attachments in the selected graph's growth data. |
+| Add root flare | Connect a native basal profile to the selected tree's Mesh Builder. |
+| Rebuild wind and collision | Save the selected graph and regenerate the interactive wind and collision assets. |
+
+**Editing an existing graph.** Use the **asset picker** under **Edit an existing PVE asset**, refresh the **node list**, and select the actual node to change. **Reload from selected node** starts the editable copy from the asset. **Copy prepared settings** transfers a compatible proposal into that copy. **Apply to selected node (Undo)** writes the result. When transferring centerlines, **Load axes for manual editing** reads the graph into Step 4 and **Write accepted axes (Undo)** writes the edited axes back. Regenerate the graph to inspect the result.
+
+### Native node parameters
+
+SD_PVE exposes native UE Details views for **Growth**, **Phyllotaxy**, **Gravity**, **Grower**, **Mesher**, **Palette** and **Distributor**. Their expandable groups follow the selected UE node, distribution mode and engine version. The following are the values the SD_PVE recipe can measure or propose in UE 5.8.
+
+| Native field | Recipe range | Effect |
+| --- | --- | --- |
+| Growth · Max Generation | 1–64 | Limits growth depth. Native generation 1 is the trunk. SD_PVE topology calls the same trunk level 0. |
+| Incremental Radius | 0.0001–0.1 m/cycle | Radial increment during growth. The local recipe starts at 0.0033 m per cycle. |
+| Plant Target Length / Branch Target Length | 0.001–100 m / 0–100 m | Overall trunk and lateral target lengths. The recipe uses the observed trunk length and median side-axis length. |
+| Segment Length / Branch Scale | 0.001–2 m / 0.001–2 | Sets the typical growth step and the scale applied to branch growth. |
+| Axillary Parent Growth / Axillary Child Growth | 0–2 each | Weight growth at an axillary bud on the supplying axis and on its lateral child. |
+| Apical Parent Growth / Apical Child Growth | 0–2 each | Weight the parent and child contributions at an apical growing point. |
+| Phyllotaxy · Axil Angle / Additional Angle | −90–90° / 0–360° | Set the departure angle from the parent and the extra rotation around the axis. |
+| Flatten | 0–1 | Increasing this favors flatter bud arrangement. The local recipe sets 1 for the planar layout and 0 for volumetric layouts. |
+| Gravity · Gravitational Force | 0–20 m/s² | Sets the gravity used by growth simulation. |
+| Trunk Reinforcement / Input Reinforcement | 0–1 each | Controls structural resistance of the trunk and inherited input skeleton during growth. |
+| Grower · Growth Cycles / Random Seed | 1–128 / nonnegative 32-bit integer | Changes how long growth runs and makes randomized choices repeatable. The local recipe starts with one cycle. |
+
+**Mesher.** Use **Skeleton Shaping** to alter the stem profile, **Branch Radius** to tune generation scale and minimum radius, **Profile Details** for the basal flare, **Mesh Details** for longitudinal resolution and cross-section divisions, and **Material Details** for bark slots and texture coordinates. In the graph, connect the basal profile to the Mesher's **Profile** input and inspect the base after **Force Regen**.
+
+**Palette and Distributor.** In **Palette → Foliage Infos**, add an entry and assign a Twig mesh. Connect the Palette output to the Distributor's **Foliage** pin, the Mesher output to **In**, and the Distributor to graph Output. In **Parametric Settings**, use **Branch Density**, **Relative Start / End** and generation limits to choose how many clusters to place and where they start and stop. **Spacing Basis / Ramp** changes density along the selected gradient. **Phyllotaxy** sets the pattern around the stem, **Angle Settings** set rotation and axil-angle variation, and **Scale Settings** control cluster size and variation. Inspect a full crown and a close-up before altering the asset's geometry.
+
+<details>
+<summary>Adjust the native node controls behind the recipe</summary>
+
+| Native controls | What to change and where to look |
+| --- | --- |
+| Growth and Grower | Use growth lengths and segment length to set the simulated tree's reach and the distance between new nodes. Compare one additional cycle with the same seed. In a graph that preserves the photographic skeleton, inspect the wiring before evaluating a change to simulated growth. |
+| Phyllotaxy · Type, Formation, Min / Max, Additional Angle, Offset | **Opposite** grows a pair at a node. **Decussate** rotates successive pairs by a quarter turn. **Whorled** uses the minimum and maximum buds per node. For **Spiral**, choose a formation and add an angle per node. Offset rotates the initial bud position. |
+| Gravity · Cell Weight, Foliage Weight, Branch Break Tension Threshold, Hit Ground Behaviour | Increase wood or foliage weight to compare how a loaded limb sags. The break threshold sets how much bending a limb tolerates. At ground contact choose **Kill**, **Deflect** or **Ignore**. Cell density and development time control how stiffness changes as the wood matures. |
+| Mesher · Branch Radius and Mesh Details | Inspect a scaffold and a terminal branch at the same zoom. Generation ramps and scales change the radius profile by branch order. **Min Radius** sets a floor. Raise cross-section divisions if the stem looks faceted. Compare the vertex and triangle counts before choosing a higher resolution for the whole tree. |
+| Distributor · Parametric Settings | The active start and end generations restrict placement. A relative start of 0.5 omits the first half of an eligible branch. Change **Rotation** to turn an arrangement around the axis, or **Axil Angle** to open the cluster away from its stem. Change scale variation after the overall size looks right. |
+| Distributor · Hormone settings | When using hormone-driven placement, inspect the ethylene threshold, instance spacing, spacing ramp and maximum instances per branch. Use base scale and the random scale range to vary clusters that pass the placement test. |
+| Distribution conditions and orientation | Combine enabled influences such as light, up alignment, tip, health, height or generation to favor particular placement sites. Check the cutoff if almost all candidates disappear. Use aim and face vectors to orient clusters, then add roll, pitch or yaw variation around that orientation. |
+
+</details>
+
+### Tree appearance, bark and foliage
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Preserve reconstructed skeleton | on | Connect the imported skeleton directly to Mesher. Grower settings remain available but do not change the reconstructed tree. |
+| Regularize branch thickness | on | Remove mask-width spikes using a branch-length-aware filter. Limit swollen junctions using distal calibre and downstream reach. Keep fine tips and exact centerline positions. Disable to compare raw mask widths. |
+| Radius Filter Span Cm | 20 · 1–100 cm | Set the distance along each branch over which local radius spikes are smoothed. |
+| Terminal Radius Cm | 0.2 · 0.02–2 cm | Target radius for fine twig ends. Thick observed axes retain the minimum tip/base ratio instead of tapering to this radius. |
+| Minimum Tip Radius Ratio | 0.18 · 0.05–0.6 | Retains support at unresolved scaffold ends. A narrower measured distal radius takes priority. This setting never thickens a resolved fine tip. |
+| Calibrate Twig size and distribution | on | At creation, use parametric distribution and the median longest dimension of palette meshes. Disable to use the native Distributor preview exactly as edited. |
+| Twig Size Cm | 45 · 5–200 cm | Target median longest dimension of one Twig / leaf-cluster mesh at scale 1 on the tree. An editable reconstruction assumption, not a measured leaf size. |
+| Twig Spacing Cm | 8 · 5–200 cm | Approximate interval along secondary and finer branches. Smaller values fill out the crown without enlarging individual leaves. |
+| Foliage Start Generation | 3 · 2–10 | PVE generations: trunk=1, primary branches=2. Default 3 puts foliage on secondary and finer branches. |
+
+**Calibrating a walnut.** Keep photo-derived branch widths as the starting point. If one branch suddenly swells where thin branches overlap, inspect its Step 3 width overlay, then enable **Regularize branch thickness**. Compare the same limb with the filter off. A smaller terminal Twig size changes the *mesh cluster*. **Terminal Radius Cm** changes the woody tip. **Twig Spacing Cm** controls how many clusters the crown carries. These controls solve different visual problems.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Destination | /Game/SD_PVE | Set the Unreal Content Browser folder for newly generated PVE assets. |
+| Generate wind and collision on creation | on | Also generate the interactive skeletal mesh, wind animation and branch collision when creating the PVE graph. |
+
+![Bare walnut graph and its woody structure in the native PVE preview](./img/sd_pve/012.webp)
+
+![Leafy walnut graph after adding Twig meshes to the foliage distribution](./img/sd_pve/013.webp)
+
+### Build a material from bark maps
+
+Choose an extracted PBR texture set at a single resolution. Inspect the filenames or use the optional API to suggest assignments from names alone. Choose the channels manually when a source packs several maps into one texture. After generating the material, inspect it on the Mesher and apply or create the graph.
+
+| Control | Action |
+| --- | --- |
+| API: analyze texture names + propose assignments | Analyze one extracted texture set. The API uses filenames alone to suggest which files and channels to assign for review. |
+| Create bark material from reviewed assignments | Import the chosen texture maps and generate a bark material for the next PVE tree. |
+| Assign chosen bark material to Mesher preview | Use the selected bark material in the current Mesher settings preview. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| External bark texture folder | empty | Select the extracted folder containing one PBR set at one resolution, e.g. REGULAR/4K. PNG, JPG, TIFF, TGA, BMP and EXR are supported. |
+| Flip normal green (OpenGL to DirectX) | off | Enable when the source normal map uses OpenGL +Y. UE expects DirectX -Y. This is a manual choice because NRM alone does not identify the convention. |
+| Bark material for next PVE tree | empty | Imported material is assigned here automatically. Used by the Mesher when creating the next PVE tree. Clear to use the Mesher's own material assignments. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Base Color | unassigned | Assign the bark color texture in RGB. |
+| Normal (RGB tangent space) | unassigned | Assign the tangent-space normal map that supplies small surface details. |
+| Roughness | unassigned | Assign the scalar map that controls the spread of bark reflections. |
+| Gloss (inverted when Roughness is empty) | unassigned | Assign a gloss map to invert into roughness when no roughness map is provided. |
+| Ambient Occlusion | unassigned | Assign the ambient occlusion map for shading bark crevices. |
+| Height (import only; no automatic displacement) | unassigned | Assign a height texture to import alongside the material for later use. |
+| Specular (UE 0..1, not physical reflectance) | unassigned | Assign the scalar map that controls the intensity of specular reflections in Unreal. |
+| Metallic (normally empty for bark) | unassigned | Assign a metallic mask if the material includes metallic surfaces. Leave it empty for ordinary bark. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| File | empty | Choose the source texture for this bark material input. |
+| Channel | R | Select the source image channel for a scalar map. Color and normal maps use RGB. |
+
+For packed textures use **R**, **G**, **B** or **A** for each scalar input, according to the texture author's packing convention. Color and tangent-space normals use **RGB**. A smooth bark surface that appears dented instead of raised is a reason to check the source normal convention and **Flip normal green**.
+
+### Root flare, wind and collision
+
+Choose the existing tree, click **Add root flare**, then edit the Mesh Builder's **Profile Details**. **Rebuild wind and collision** saves the graph and regenerates its interactive skeletal mesh, animation and collision assets. Use it after changing the graph or repairing its axes. When generating a new tree, **Generate wind and collision on creation** runs this step during creation. Check the generated references before requesting an interactive wind variant in Step 6.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Generated skeletal mesh | empty | Read-only reference to the generated skeletal tree. Rebuild wind and collision to refresh it. |
+| Generated wind animation | empty | Read-only reference to the wind animation paired with the skeletal mesh. |
+
+## Step 6 · Export an asset package, gallery and listing
+
+Select a saved PVE graph, give the product folder a stable name beginning with an English letter (up to 60 letters, digits and underscores), and choose a destination. Use a product name that does not already occupy the same content path in the authoring project. Every export gets a timestamped outer directory. For an unfoliated tree, clear **Include Leafy variant**. For a leafy tree, confirm that the graph's final connected output actually contains visible Twig instances.
+
+![Fab export panel with the selected PVE asset and gallery settings](./img/sd_pve/014.webp)
+
+| Control | Action |
+| --- | --- |
+| Use last generated / selected PVE | Choose the current target or the last generated tree as the source for Fab packaging. |
+| Generate Fab asset package + gallery + listing | Save the selected PVE, then build its local package and listing files. The destination project uses Epic Procedural Vegetation Editor. |
+| Open last export folder | Show the most recent Fab export in the file browser. |
+| Copy Product information | Copy the generated product summary for pasting into the Fab listing. |
+| Copy Unreal Engine technical details | Copy the generated technical specifications for the Unreal Engine section of the listing. |
+| Copy Unreal Engine additional information | Copy the generated Unreal Engine setup and usage information to the clipboard. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Include interactive wind tree | off | Include the generated interactive wind tree in the Fab package. |
+| PVE asset | empty | Choose which existing PVE asset to package for Fab. |
+| Product folder name | SDTree | Stable product name used for the Unreal project and its single Content folder, such as WalnutTree. Use English letters, digits and underscores. The outer export folder gets a unique build suffix. |
+| Listing title | Tree - Leafy and Bare Branch Variants | Enter the product title to write into the generated Fab listing copy. |
+| Species / botanical name (optional) | empty | Optionally provide the common or botanical name for the generated listing. |
+| Export directory | empty | Empty uses Saved/SD_PVE/FabExports. Each run gets its own folder. |
+| Include Leafy variant | on | Exports Bare and Leafy. Fails if the final connected PVE output contains no visible Twig instances. The editable PVE and source Twigs are always included. |
+| Leafy triangle budget (0 = all Twigs) | 0 · min 0 | Zero keeps every visible Twig. A positive budget limits the expanded Leafy assembly and gallery. The editable PVE and reusable Twig assets are preserved. |
+| Exchange format | GLB | Choose whether to include GLB, USD, or both exchange formats in the package. |
+| Generate gallery images (1920 x 1080) | on | Render still images for the generated Fab gallery. |
+| GLB texture maximum size (0 = no limit) | 2048 · 0–4096 | Use 0, 512, 1024, 2048 or 4096. Zero leaves the source texture settings in effect. USD uses its own material bake resolution. |
+| Generate turntable videos (MP4) | on | Render and encode turntable clips for the generated Fab gallery. |
+| FFmpeg executable | empty | Required for MP4. Empty searches PATH. FFmpeg is not bundled. |
+| Turntable duration (seconds) | 6 · 2–20 | Set the duration of each full turntable clip in seconds. |
+| Source materials may be redistributed | off | Records your confirmation for this product's photos, bark materials and Twig assets. Does not determine third-party license terms. |
+| Attribution / license notes | empty | Record required credits and any licensing terms for the source assets included with the product. |
+
+**Gallery video.** Install FFmpeg and FFprobe for MP4 output and set the FFmpeg path if needed. With both tree variants enabled, the exporter renders separate **Bare** and **Leafy** clips. Each clip shows one tree in elevation rotating about its root against a bright studio background. **Turntable duration** controls the time for one revolution. For a wind demonstration in a staged level, use **Misc → Tree and Twig Showcase Levels**.
+
+### Find and validate the delivery
+
+![Example package directory with Deliverables, Exchange, Gallery, Listing, Project and Validation](./img/sd_pve/015.webp)
+
+| Output | What to open |
+| --- | --- |
+| `Deliverables/*_Unreal.zip` | Contains the content project. Open its Overview map and regenerate the included native PVE graph with UE's PVE plugin enabled. |
+| `Exchange/GLB` and `Exchange/USD` | Inspect the chosen exchange formats. GLB can cap texture resolution. USD uses its own material bake. Keep a USD stage beside its dependent files. Format-specific ZIPs are under Deliverables. |
+| `Gallery/Images`, `Gallery/Models`, `Gallery/Videos` | Check gallery stills, eligible GLB previews and each enabled turntable. Four still angles per variant are rendered when gallery images are enabled. |
+| `Listing` | Draft product information, format-specific technical details, additional setup information, source inventory and release checklist. The copy buttons use the most recent export. |
+| `Validation`, `validation.json`, `manifest.json` | Inspect the independent project load, Map Check, asset inventory, geometry counts and archive checksum. Review rights, credits and gallery appearance before using the delivery on Fab. |
+
+## Misc · Audit a delivery and render showcase levels
+
+### Measure technical details
+
+Select a `.uproject` to measure the Unreal delivery, or the directory holding the chosen exchange format to inspect GLB or a root USD stage. Use the report appropriate to the format being listed. A leafy assembly may reuse a Twig many times, so unique mesh and expanded scene counts can differ substantially. The timestamped report identifies its measurements and fields for publisher review.
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Unreal project | empty | Choose the Unreal project to measure for the Fab technical details report. |
+| Exchange folder | empty | Choose a GLB folder or the folder containing a root USD scene. |
+| Report directory | empty | Choose where the generated technical details report will be saved. |
+
+| Control | Action |
+| --- | --- |
+| Measure Unreal project | Inspect the chosen Unreal project and generate measured technical details for a Fab listing. |
+| Measure GLB / USD folder | Measure the geometry and assets in the exported delivery folder. Reports are written to a timestamped directory. |
+| Open technical details report | Open the latest generated technical details file in the default viewer. |
+| Open report folder | Show the latest audit output directory in the file browser. |
+| Copy measured technical details | Copy the generated audit text to the clipboard for pasting into Fab. |
+
+### Tree and Twig showcases
+
+Generate **TreeShowcase** for full-size tree variants and **TwigShowcase** for individual foliage assets. Open the relevant level and review the arrangement. For a still, choose the image level and long/short edges. For wind footage, choose a tree showcase containing the generated interactive wind tree. Landscape can include the full showcase, while portrait focuses on that wind tree.
+
+| Control | Action |
+| --- | --- |
+| Generate tree and Twig showcase levels | Create TreeShowcase and TwigShowcase with display actors at scale 1. An empty source uses the Fab selection or the current PVE. |
+| Open tree showcase level | Load the last generated tree showcase in the level editor. |
+| Open Twig showcase level | Load the last generated Twig showcase in the level editor. |
+| Export showcase image... | Render a still from the chosen showcase at the configured size and orientation. Landscape tree images leave space on the left. The image limit is 3 MB. |
+| Export wind showcase video... | Capture the wind showcase as an MP4 at the configured frame dimensions. The video limit is 300 MB. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| PVE asset | empty | Choose the tree asset used to generate the tree and Twig showcase levels. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Image level | empty | Select TreeShowcase for Bare and Leafy, or TwigShowcase for Twig samples. Empty uses the last generated TreeShowcase. |
+| Image orientation | Landscape | Choose whether the exported still is wider or taller. |
+| Image long edge (px) | 1920 · 1920–8192 | Set the length in pixels of the longer edge of the exported still. |
+| Image short edge (px) | 1080 · 1080–8192 | Set the length in pixels of the shorter edge of the exported still. |
+
+| Setting | Initial value / limits | How to use it |
+| --- | --- | --- |
+| Video level | empty | Select a TreeShowcase with an interactive wind tree. Empty uses the last generated TreeShowcase. |
+| Video orientation | Landscape | Landscape frames all trees. Portrait frames only the wind tree. |
+| Video long edge (px) | 1920 · 2–8192 | Set the length in pixels of the longer edge of each exported video frame. |
+| Video short edge (px) | 1080 · 2–8192 | Set the length in pixels of the shorter edge of each exported video frame. |
+| FFmpeg executable | empty | Empty uses the Step 6 FFmpeg setting or searches PATH. |
+
+## Example export technical details
+
+<iframe
+  title="Technical details for the example tree export"
+  src={useBaseUrl('/ue/sd_pve/technical-details/')}
+  loading="lazy"
+  style={{
+    display: 'block',
+    width: '100%',
+    height: 'min(60vh, 560px)',
+    border: '1px solid var(--ifm-color-emphasis-300)',
+    borderRadius: 'var(--ifm-global-radius)',
+  }}
+/>
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| **Review 3D inputs** is grey after topology extraction | Read the status below the buttons. Finish or cancel the active stroke. Accept the whole-tree preview or return to the accepted axes. Verify there are edges, the corrected mask is current and its file is accessible, and Step 3 has generated branches from a valid root and hierarchy. Wait for any running job. |
+| Review works but **Build 3D Centerlines** is grey | Run Review and wait for it to complete. Changing the geometry, scale, layout or enabled build options invalidates the previous review. |
+| A fine twig has been assigned directly to the trunk | Inspect the junction in the photo and the width overlay. Follow the supplying limb, mark its continuation, fix parent guides and preview an individual repair. Validate the tree from the root again. |
+| A long limb looks straight in the front view | Compare the side view, check for planar layout or zero rotation strength, then try hierarchical rotation with a fixed seed. Use manual spline editing when a specific curve must match the specimen. |
+| A smooth limb becomes jagged, or a short section looks swollen | Inspect the 2D trace first. Use a reference-trend guide and bounded smoothing for shape. Inspect crossing widths and the Step 5 thickness filter for local diameter errors. |
+| Added shoots disappear in the PVE graph | **Show density preview** only displays the proposal. Apply the density preview and check which axes were selected when creating the tree. |
+| Leafy export fails or the mesh is bare | Inspect the Palette meshes, Distributor wiring, start generation and density, then regenerate the selected graph. Use a Bare export when that is the intended asset. |
+| No video appears | Confirm that videos were enabled and that the export worker can find both FFmpeg and FFprobe. For wind showcase video also check the selected level and generated animation. Inspect the job status and worker log. |
