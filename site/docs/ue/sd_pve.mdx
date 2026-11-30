@@ -2,64 +2,132 @@
 title: "[Plugin]SD_PVE"
 sidebar_label: "[Plugin]SD_PVE"
 sidebar_position: 1
-description: "Build an editable Unreal Engine PVE tree from a photograph or mask. A hands-on guide to SD_PVE 0.3.9, its controls, and its asset and gallery exports."
+description: "Build an editable Unreal Engine PVE tree from a reference photograph with local segmentation or an aligned mask. A hands-on guide to SD_PVE 1.0.0, its controls, and its asset and gallery exports."
 ---
 
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
 # Species Driven PVE [UE Plugin]
 
-SD_PVE turns a tree photograph into an editable **Procedural Vegetation Editor (PVE)** graph in Unreal Engine. You trace the visible wood, decide which branches connect, give the tree a physical height and build its 3D centerlines. The native graph then supplies bark, foliage and optional wind. The walkthrough uses **SD_PVE 0.3.9 on Windows with UE 5.8**. The walnut screenshots follow a real photograph. The smaller offline exercise gives you a repeatable first result.
+SD_PVE turns a tree photograph into an editable **Procedural Vegetation Editor (PVE)** graph in Unreal Engine. You trace the visible wood, decide which branches connect, give the tree a physical height and build its 3D centerlines. The native PVE graph meshes the branches and can distribute foliage from a Twig palette. SD_PVE can also bake a separate skeletal mesh, looping wind animation and branch collision. This walkthrough uses **SD_PVE 1.0.0 in Unreal Editor 5.8 on Windows (Win64)**. The walnut screenshots illustrate the workflow you can follow with your own tree photograph.
 
-## Quick start with the supplied tree
+## Quick start with your own tree photo \{#quick-start-with-the-supplied-tree}
 
-1. Close the target editor. Open the folder containing your `.uproject`. Create a `Plugins` directory there if needed, then extract the SD_PVE source ZIP so the descriptor is at `Plugins/SD_PVE/SD_PVE.uplugin`. Compile the project's **Development Editor / Win64** target with the UE C++ toolchain, or allow the editor to rebuild the module when prompted. A precompiled installation requires a matching engine build.
+<iframe
+  title="Species Driven PVE (SD_PVE) Demo [UE Plugin]"
+  src="https://www.youtube-nocookie.com/embed/_UnM6g8G5Vg"
+  loading="lazy"
+  allow="encrypted-media; picture-in-picture"
+  allowFullScreen
+  referrerPolicy="strict-origin-when-cross-origin"
+  style={{
+    display: 'block',
+    width: '100%',
+    height: 'auto',
+    aspectRatio: '16 / 9',
+    border: 0,
+    marginBottom: 'var(--ifm-paragraph-margin-bottom)',
+  }}
+/>
+
+1. Close Unreal Editor before installing **Species Driven PVE (SD_PVE)**.
+   - **Install through Fab Library if the plugin is available in your account.** In the **Epic Games Launcher**, open **Unreal Engine → Library → Fab Library**, find **Species Driven PVE (SD_PVE)** and click **Install to Engine**. Select **UE 5.8** if it appears in the version list. [Epic's plugin installation guide](https://dev.epicgames.com/documentation/unreal-engine/install-unreal-engine?application_version=5.8)
+   - **Install manually from the source ZIP.** Open the folder containing your `.uproject`. Create a `Plugins` directory there if needed, then extract the SD_PVE source ZIP so the descriptor is at `Plugins/SD_PVE/SD_PVE.uplugin`. Compile the project's **Development Editor / Win64** target with the UE C++ toolchain, or allow the editor to rebuild the module when prompted. A precompiled installation requires a matching engine build.
 2. In **Edit → Plugins**, enable **Species Driven PVE** and restart. Open **Window → Species Driven PVE (SD_PVE)**. The plugin uses Procedural Vegetation Editor, PCG, Geometry Scripting, glTF Exporter, Python Editor Script Plugin and Editor Scripting Utilities. DX12 / SM6 was used for the native graph and gallery tests.
-3. Create the independent Python environment described below. Choose **MASK** under **AI & Runtime → SAM Segmentation → SAM Runtime → Backend** and set **Runtime Python**. Under **2A. Local SAM → Segmentation → Prepared Mask**, choose the supplied `Docs/ReviewExample/Tree_Mask.png`.
-4. In **1. Reference & Image Editor**, click **Load photo...** for `Docs/ReviewExample/Tree_Reference.png`. Click **Mark photo root**, then the trunk base, near pixel (316, 680) on this 640 × 720 example. If loading a new photograph cleared an earlier input, check **Prepared Mask** again.
-5. Run **Local SAM / Mask → Extract Nodes + Edges**. In **3. Topology → Whole-tree reconstruction**, click **Analyze + preview whole tree** and inspect **Show reconstructed tree**. Click **Accept reconstruction (Undo)**. If the hierarchy still needs attention, set the endpoint with **Set topology root** and run **Validate + recompute hierarchy**.
-6. In **4. Shape & Build 3D Centerlines**, enter **8 m** for **Tree height in photo (m)** and choose **3D hierarchical random (LeafWeaver)**. Click **Review 3D inputs**, wait until ready, then **Build 3D Centerlines**. Click **Focus in viewport**. The supplied example produced **15 branches** in the verified build.
-7. In **5. PVE Nodes**, choose **Measure accepted axes**. Under **Create a new PVE tree**, keep **Preserve reconstructed skeleton** on, choose a destination such as `/Game/SDPVEReview` and click **Create PVE tree**. Click **Open last created graph** and **Force Regen** in the native editor. Add a Twig mesh to the Palette when you want a leafy variant.
-8. For a first export, give the bare tree a bark material, select the saved graph in **6. Fab**, choose **GLB**, and clear **Include Leafy variant** and **Generate turntable videos (MP4)**. Generate the package, open its folder and inspect the **Overview** map and **Gallery/Images**.
+3. Configure the independent Python worker under [AI & Runtime](#ai--runtime) and set **Runtime Python**. **SAM 3.1 is recommended for this walkthrough.** Under **AI & Runtime → SAM Segmentation → SAM Runtime → Backend**, choose **SAM31** (the default) for text and box prompts, or **SAM2** for point prompts. Set **Model Path** for the SAM backend you use. **MASK** is optional. Choose it only if you already have an aligned binary mask. After loading the photograph in Step 4, select the mask file under **2A. Local SAM → Segmentation → Prepared Mask** in Step 5.
+4. In **1. Reference & Image Editor**, click **Load photo...** and select your own tree photograph. Choose one with a visible trunk base and branches you can follow. Click **Mark photo root**, then click the trunk base in the image.
+5. Prepare the inputs for the selected backend.
+   - **SAM31.** Draw a closed **Freehand** boundary around the entire tree, place positive exemplar boxes over visible bark, and check that **Concepts** includes `tree branch` and `tree trunk` on separate lines. Run **Whole tree: multiscale → Nodes + Edges**.
+   - **SAM2.** Place at least one positive point on a branch and add negative points where needed. Run **Local SAM / Mask → Extract Nodes + Edges**.
+   - **MASK.** In **2A. Local SAM → Segmentation → Prepared Mask**, load a mask aligned to your photograph at the same dimensions. Use white for woody branches and black for the background. Run **Local SAM / Mask → Extract Nodes + Edges**.
 
-**Example inputs.** The two PNGs below have identical image coordinates. Use the original files at their native resolution. The mask's white pixels indicate woody tissue. [Reference image](./img/sd_pve/Tree_Reference.png) · [Aligned binary mask](./img/sd_pve/Tree_Mask.png)
+   In **3. Topology → Whole-tree reconstruction**, click **Analyze + preview whole tree**. Use **Show reconstructed tree** to inspect the result and **Show original + changes** to review proposed joins and removals. Click **Accept reconstruction (Undo)** when the result is satisfactory. If the accepted graph has the wrong root, use **Set topology root** at the trunk endpoint and run **Validate + recompute hierarchy**.
+6. In **4. Shape & Build 3D Centerlines**, enter the tree's measured or estimated height in **Tree height in photo (m)** and choose **3D hierarchical random (LeafWeaver)**. Click **Review 3D inputs**, wait until ready, then **Build 3D Centerlines**. Click **Focus in viewport**.
+7. In **5. PVE Nodes → Prepare and preview settings**, click **Measure accepted axes**.
+   - **For a leafy tree, supply your own Twig meshes.** Import one or more small branch meshes with leaves into the project's Content Browser. In **Palette — native PVE node preview → Meshes → Foliage Infos**, click **+** to add one entry per Twig mesh. Expand each **Index** row, choose the asset in **Mesh**, and leave **Use as Mask** unchecked to use the Twig as visible foliage.
+   - **For a bare tree**, leave **Foliage Infos** empty.
+
+   Under **Create a new PVE tree**, keep **Preserve reconstructed skeleton** on, choose a destination such as `/Game/SDPVEReview` and click **Create PVE tree**. Use **Open last created graph** to reopen it if needed. In the native editor, click **Force Regen** to inspect the result.
+8. Assign a bark material and save the PVE graph. In **6. Fab**, select the saved graph and choose **GLB**.
+   - **Bare only.** Clear **Include Leafy variant** if you left **Foliage Infos** empty in Step 7 or want to export only the Bare variant.
+   - **Bare and Leafy.** After **Force Regen**, confirm that the graph's final output shows the Twig foliage. Enable **Include Leafy variant** to export both variants.
+
+   For a first static export, clear **Include interactive wind tree** and **Generate turntable videos (MP4)**. Click **Generate Fab asset package + gallery + listing**, open **Overview** in the generated `Project` and review the stills in `Gallery/Images`.
 
 ![SD_PVE authoring panel with six workflow sections and the canvas toolbar](./img/sd_pve/001.webp)
 
+**PVE Twig and Bark Material Downloads**
+
+- [twig_walnut](https://1drv.ms/u/c/d78ec182e8f03407/IQB7xpCnUBXeSr11oLgN6P3MAceBfBGdlckAvExh7ZHFmX8?e=P2Xoo8)
+- [bark_01](https://1drv.ms/u/c/d78ec182e8f03407/IQBEXFP1BnRQR7jr6wn8hfkGAQ4bF5kak1_SL-rZrZHxAXM?e=okgsPg)
+
 ## AI & Runtime
 
-### Configure the independent worker
+**SAM 3.1 is recommended for this walkthrough.** If it already runs on your machine, reuse that Python environment and set the paths below. For a fresh installation, see **Install SAM 3.1 on Windows**.
 
-Run these commands in PowerShell from the installed **SD_PVE** folder. The resulting interpreter handles the image and geometry jobs. Unreal's embedded Python handles editor automation.
+### Configure SAM 3.1 in SD_PVE
+
+Open **AI & Runtime → SAM Segmentation → SAM Runtime** and select **SAM31** in **Backend**.
+
+| Setting | What to enter |
+| --- | --- |
+| **Runtime Python** | The `python.exe` from your local SAM 3.1 environment. For a Windows virtual environment, this is `Scripts\python.exe`. |
+| **Model Path** | The local `sam3.1_multiplex.pt` file or the folder containing it. |
+| **SAM Source** | The source root containing the `sam3` folder. Leave it blank if the selected Python can already `import sam3`. |
+
+Click **Check local SAM runtime**, then run a SAM 3.1 extraction on a tree photo in Step 2A to test inference. If the runtime check reports missing core packages, run the following in PowerShell from the installed **SD_PVE** folder. Replace the example path with your **Runtime Python** path.
 
 ```powershell
-py -3.12 -m venv "$env:LOCALAPPDATA/SD_PVE/venv"
-& "$env:LOCALAPPDATA/SD_PVE/venv/Scripts/python.exe" -m pip install -r .\Docs\requirements-core.txt
+& 'C:\path\to\python.exe' -m pip install -r .\Docs\requirements-core.txt
 ```
 
-Set **Runtime Python** to the full path of that environment's `Scripts/python.exe`. The core packages are NumPy, SciPy and Pillow. A prepared mask lets you complete the offline exercise without model downloads, a CUDA GPU or cloud credentials.
+### Install SAM 3.1 on Windows
 
-| Backend | Supply | First operation |
-| --- | --- | --- |
-| MASK | An aligned, white-on-black image in **Prepared Mask** | Run local extraction. Change brush and crop marks if the outline needs correction. |
-| SAM31 | The local SAM 3.1 source or importable package, its checkpoint and a compatible CUDA environment | Trace **Freehand** around the tree, add concepts and exemplar boxes, then run whole-tree extraction. |
-| SAM2 | A local Transformers-compatible SAM 2 model directory with processor and weights | Place positive and negative point prompts on the photograph, then run local extraction. |
+Use 64-bit Python 3.12 and an NVIDIA GPU that supports CUDA and BF16. In the plugin's **Install SAM 3.1** panel, use **Download SAM source ZIP** to get the source version used by SD_PVE. Extract it, then sign in to Hugging Face, obtain access and download `sam3.1_multiplex.pt`. [Meta installation guide](https://github.com/facebookresearch/sam3#installation) · [Pinned source ZIP](https://github.com/facebookresearch/sam3/archive/2345a4ad109ac29c569da749c91d84f10dc08c40.zip) · [SAM 3.1 weights](https://huggingface.co/facebook/sam3.1)
 
-| Setting | Initial value / limits | How to use it |
-| --- | --- | --- |
-| Backend | SAM31 | Choose SAM 3.1 for text and exemplar boxes, SAM 2 for point prompts, or Existing Binary Mask for a prepared mask. |
-| Runtime Python | empty | Select the python.exe from the local environment that contains SD_PVE and SAM dependencies. |
-| Model Path | empty | Enter the local directory containing the selected SAM model weights. SAM 3.1 also accepts the checkpoint file directly. |
-| SAM Source | empty | Select the folder that contains the sam3 package. Leave it empty if the selected Python can already import SAM 3.1. |
+**For a fresh setup, use a coding agent such as Codex, Claude Code or DeepSeek Harness.** Give it the path to your installed **SD_PVE** folder and the Windows commands below. You can use this prompt.
 
-For **SAM31**, expand **Install SAM 3.1**. Its links open **Meta SAM installation guide**, **Python for Windows**, **CUDA PyTorch**, **Download SAM source ZIP**, **Download SAM 3.1 weights**, **Triton for Windows** and **Open requirements-core.txt**. The plugin's development setup used Python 3.12.10, SAM revision `2345a4a`, PyTorch 2.10.0, torchvision 0.25.0, CUDA 12.8 and Windows Triton 3.6. Obtain model access and download `sam3.1_multiplex.pt`. In the SAM environment, install SAM and its compatible dependencies first, then install the plugin's core requirements without `--upgrade`. Set **SAM Source** to the parent of the `sam3` package. Set **Model Path** to the checkpoint or its containing folder. A successful runtime check verifies the configured paths and imports. Run extraction on an image to test inference.
+> Set up SAM 3.1 for SD_PVE on Windows using the pinned source and the commands below. Verify CUDA, BF16 support and the SAM imports. Run `pip check` and give me the paths to enter for Runtime Python, Model Path and SAM Source. I will sign in to Hugging Face and request access to the weights.
 
-| Control | Action |
-| --- | --- |
-| Check local SAM runtime | Check the selected backend's local files and Python dependencies. SAM backends also report CUDA availability. |
-| Check Vision APIs & SAM | Load the DeepSeek and OpenAI model lists with their saved keys, then check the selected local SAM backend. |
+<details>
+<summary>PowerShell commands for a fresh SAM 3.1 installation</summary>
+
+From the installed **SD_PVE** folder, run these commands in PowerShell. Set `$samRoot` to the directory from the source ZIP that contains both `pyproject.toml` and the `sam3` folder.
+
+```powershell
+$workerVenv = Join-Path $env:LOCALAPPDATA 'SD_PVE\venv'
+py -3.12 -m venv $workerVenv
+$workerPython = Join-Path $workerVenv 'Scripts\python.exe'
+$samRoot = 'D:\path\to\sam3-2345a4a'
+& $workerPython -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+& $workerPython -m pip install 'setuptools<82' 'numpy>=1.26,<2' einops==0.8.1 psutil==7.2.2 pycocotools==2.0.11 triton-windows==3.6.0.post26
+& $workerPython -m pip install -e $samRoot
+& $workerPython -m pip install -r .\Docs\requirements-core.txt
+& $workerPython -m pip check
+```
+
+Use `$workerPython` for **Runtime Python** and the downloaded checkpoint for **Model Path**. The editable install makes `sam3` importable, so **SAM Source** can be left blank.
+
+This recipe uses SD_PVE's Windows development setup with PyTorch 2.10.0 and CUDA 12.8. The pinned SAM source requires NumPy 1.x as specified above and imports `pkg_resources`, which Setuptools 82 removed. [PyTorch 2.10.0 CUDA builds](https://pytorch.org/get-started/previous-versions/#v2100) · [Windows Triton wheel](https://pypi.org/project/triton-windows/3.6.0.post26/) · [Pinned SAM dependencies](https://raw.githubusercontent.com/facebookresearch/sam3/2345a4ad109ac29c569da749c91d84f10dc08c40/pyproject.toml) · [Pinned SAM model builder](https://raw.githubusercontent.com/facebookresearch/sam3/2345a4ad109ac29c569da749c91d84f10dc08c40/sam3/model_builder.py) · [Setuptools release notes](https://setuptools.pypa.io/en/stable/history.html#v82-0-0)
+
+</details>
+
+<details>
+<summary>Optional SAM2 and MASK setup</summary>
+
+Both backends use **Runtime Python** with the core packages in `Docs/requirements-core.txt`. Install them as shown in the configuration section above.
+
+- **SAM2.** Install PyTorch and Transformers in that Python environment. Set **Model Path** to a local model folder with its processor files and weights, and use point prompts. SD_PVE uses CUDA if available and falls back to CPU. [SAM 2 guide](https://huggingface.co/docs/transformers/en/model_doc/sam2) · [Example SAM 2.1 model files](https://huggingface.co/facebook/sam2.1-hiera-tiny/tree/main)
+- **MASK.** Choose **MASK** in **Backend**, then select an aligned binary image under **2A. Local SAM → Segmentation → Prepared Mask**. Use white for branches and black for the background.
+
+</details>
 
 ### Connect a vision provider
+
+Local SAM segmentation runs without a vision API account. Expand the settings below if you want cloud-assisted features.
+
+<details>
+<summary>Optional DeepSeek and OpenAI configuration</summary>
 
 Select **DeepSeek** or **OpenAI** in **Provider for vision jobs**. Expand that provider's own section for its key, model, reasoning effort and token reserve. The two configurations are independent. The masked **API key** input accepts Enter to save. The plugin uses Windows Credential Manager and also recognizes the provider's API-key environment variable. API actions use the selected provider's account and may incur charges. Read each action's description to see whether it sends a photo, detail crops, measurements or filenames.
 
@@ -77,9 +145,13 @@ Select **DeepSeek** or **OpenAI** in **Provider for vision jobs**. Expand that p
 
 ![Runtime panel showing separate provider, model, effort and local SAM settings](./img/sd_pve/002.webp)
 
+**Check Vision APIs & SAM** tries both provider model lists, then runs the local backend check.
+
+</details>
+
 ## Step 1 · Mark the reference photograph
 
-Choose a photograph where you can follow the trunk through the canopy. Load it, mark the root at the ground, then draw the cyan search boundary around the entire tree. Include the spaces between branches. On a leafy photograph, add several small boxes over visible bark and one over a representative unwanted patch before extraction. Zoom in to separate a fine branch from the sky.
+Choose a photograph where you can follow the trunk through the canopy. Load it and mark the root at the ground. For SAM 3.1 multiscale extraction, draw the cyan search boundary around the entire tree, including the spaces between branches. On a leafy photograph, use positive exemplar boxes over visible bark and a negative box over a representative unwanted patch. Zoom in to separate a fine branch from the sky.
 
 ![Loaded walnut photograph before defining the tree search area](./img/sd_pve/003.webp)
 
@@ -127,7 +199,7 @@ Use the wheel to zoom and drag the middle mouse button to pan. **Enter** finishe
 | Export centerlines SVG + JSON | Save the current centerline view as SVG and export the corresponding branch data as JSON. |
 | Cancel job | Stop the running operation and keep the previously accepted graph and assets. |
 
-The panel saves working state under the project's `Saved/SD_PVE` directory. Before experimenting with a different root or guide hierarchy, export a named **topology / session JSON** in Step 3. Keep the source photo and mask with it for later editing. **Export centerlines SVG + JSON** captures the current axes for inspection, including a displayed reconstruction or smoothing preview.
+The panel saves working state to `Saved/SD_PVE/session.json`. Before changing the root or guide hierarchy, export a named **topology / session JSON** in Step 3. Keep the referenced photograph and masks accessible at their saved paths. Save Unreal assets separately in the editor. **Export centerlines SVG + JSON** captures the current axes for inspection, including a displayed reconstruction or smoothing preview.
 
 ## Step 2 · Extract visible branches
 
@@ -192,8 +264,8 @@ A pixel mask tells you where wood appears in the image. A rooted topology also r
 | Remove by ID | Remove exactly the specified edge. Use Undo to restore it. |
 | Validate + recompute hierarchy | Report cycles and disconnected components, then compute hierarchy on a valid rooted tree. |
 | Keep root component (Undo) | Remove graph components that are disconnected from the root. |
-| Export topology / session JSON... | Save the editable topology, source references and session settings to JSON. |
-| Import topology / session JSON... | Load authored topology or restore a saved SD_PVE session. |
+| Export topology / session JSON... | Save the full session, including image references, topology, settings and any accepted 3D axes and density state. |
+| Import topology / session JSON... | Restore a saved SD_PVE session or load plain topology JSON. For plain topology, review the inputs and rebuild the 3D axes. |
 | Draw / Connect | Click points along one branch centerline, then press Enter to add the path and connect it to nearby axes. |
 | Delete edge | Click near the graph edge you want to remove. Undo restores the edge. |
 | Lasso delete | Drag to select edges inside or touching the outline. Release to preview, then press Delete. Undo restores the whole batch. |
@@ -240,7 +312,7 @@ In **Width by level**, choose **Level**, enter **Width (px)** and press Enter to
 
 | Control | Action |
 | --- | --- |
-| Rebuild mask + widths (keep topology) | Reapply brush, crop, and region edits to the cached base mask, then measure widths on the current axes. |
+| Rebuild mask + widths (keep topology) | After editing mask marks, reapply brush, crop and region edits to the cached base mask and remeasure widths on the current axes. Step 2A extraction creates the base mask. |
 | Measure axis widths | Measure diameters perpendicular to the current axes and show the SAM pixel overlay. |
 | Show / hide SAM pixels | Toggle the measured mask overlay in the canvas. |
 | Show / hide diameters | Toggle diameter labels and amber caution markers on the measured axes. Zoom in to inspect nearby samples. |
@@ -251,18 +323,20 @@ Zoom in before interpreting labels. A width in analysis pixels is the apparent d
 
 ### Whole-tree reconstruction and local repair
 
-Choose **Use drawn guide axes** when the drawn curves should define branches. Choose **Reference trends (keep original axes)** when an extracted limb is visible and the guide should steer continuity and parent selection through noisy areas. Mark the guides and their parents first. Preview the changes and inspect the trunk, then the first two orders of limbs, before accepting.
+Choose **Use drawn guide axes** when the drawn curves should define branches. Draw each guide from base to tip and verify its parent. Reconstruction can attach extracted side branches to the interior of a guided axis and remove extracted links between competing guide attachments. Choose **Reference trends (keep original axes)** when the extracted limb should supply the route and the guide should steer continuity and parent selection through noisy areas.
+
+With an unguided, unmarked graph that contains cycles, reconstruction can separate apparent crossings into independently supplied axes when direction, width and connections to the root support the split. Use **Show original + changes** to check what was kept or removed, especially near forks and gaps, before accepting.
 
 | Setting | Initial value / limits | How to use it |
 | --- | --- | --- |
-| Guide Usage | Use drawn guide axes | Use drawn guide axes: insert the drawn curves as branches. Reference trends: prioritize whole-guide observed routes and their parents, fill missing intervals even beyond Connection Distance, and retain extracted shapes. Guide curves never replace observed axes. |
+| Guide Usage | Use drawn guide axes | **Use drawn guide axes** makes the guide curves part of the tree and can replace overlapping segments of extracted centerline. **Reference trends (keep original axes)** routes along extracted wood and can infer links across missing intervals along a guide or to its specified parent. |
 | Image Fidelity | 0.65 · 0–1 | Increase this to make reconstruction follow the observed mask and axes more closely. |
 | Fine Branch Retention | 0.65 · 0–1 | Increase this to retain more small branch components during reconstruction. |
 | Connection Distance | 0.08 · 0.005–0.5 | Maximum unguided connection distance as a fraction of the longer image side. Whole-guide routes in Reference trends mode can exceed it when observed endpoints follow the same guide or its explicit parent. |
 
 | Control | Action |
 | --- | --- |
-| Analyze + preview whole tree | Run reconstruction and show a preview. The trunk guide start sets the root in drawn-axes mode and locates an extracted root endpoint in Reference trends mode. |
+| Analyze + preview whole tree | Run reconstruction and show a preview. With guides, the level-0 start defines the root in drawn-axes mode or takes priority when matching an extracted root endpoint in **Reference trends** mode. |
 | Show reconstructed tree | Show the proposed connected graph for inspection. |
 | Show original + changes | Show the original graph with proposed additions and removals. |
 | Accept reconstruction (Undo) | Replace the editable graph with the preview. Undo restores the old graph. |
@@ -299,7 +373,7 @@ A single view gives a silhouette. The tree height sets the metric scale, and lay
 | --- | --- |
 | Planar (diagnostic) | Check tracing, orientation and scale against the photograph. The skeleton stays in one plane before whole-tree tilt. |
 | 3D golden angle | Arrange branch orientations around their parent axes with a golden-angle distribution. Inspect the crown from the side. |
-| 3D hierarchical random (LeafWeaver) | Use repeatable parent-based rotations. Change the seed for a different realization, then compare crown balance and photo silhouette. |
+| 3D hierarchical random (LeafWeaver) | Give the trunk a shallow pose in depth and rotate connected branch subtrees around their parent tangents. Change the seed to compare poses, then check crown balance and the silhouette against the photo. |
 | 3D from aligned relative depth map | Supply a grayscale depth map of the same photograph and aspect ratio. Use **Depth Bright Near** to match the map convention and **Depth Span** to set the depth range. |
 
 | Setting | Initial value / limits | How to use it |
@@ -312,7 +386,7 @@ A single view gives a silhouette. The tree height sets the metric scale, and lay
 | Crown balance | 1 · 0–1 | Distribute whole branch subtrees around the trunk using crown occupancy across directions and height bands. 0 uses local rotations only. 1 enables full balancing. Preserves lengths, bends, fork angles and attachments. Inferred depth changes the photo projection. |
 | Whole-tree tilt | 0 · 0–90 deg | Lean the completed tree toward the right of the photograph by rotating about the root. Zero keeps the source orientation. |
 | Seed | 42 · min 0 | Use the same seed to reproduce the branch orientations from the same inputs. |
-| Depth Map | empty | Aligned raw grayscale relative depth image from an external estimator such as Depth Anything. Same photo/aspect ratio, no color map. This plugin does not download a depth model. |
+| Depth Map | empty | Supply aligned relative depth for the same photo and aspect ratio as a raw grayscale PNG or TIFF, or a 2D NPY array. Generate the depth map with a separate estimator. |
 | Depth Span | 0.3 · 0.001–2 | Depth range as a fraction of tree height. Relative maps do not determine metric depth. |
 | Depth Bright Near | on | Enable for inverse-depth maps where brighter means closer, including Depth Anything relative output. |
 
@@ -438,11 +512,11 @@ Choose **Measure accepted axes** for a local starting point, or **Suggest with v
 | Apply to selected node (Undo) | Write the editable preview to this exact node. Ctrl+Z restores the previous values. |
 | Load axes for manual editing | Bring the selected graph's axes into Step 4. |
 | Write accepted axes (Undo) | Replace the selected graph's Growth Data Loader axes with the accepted 3D centerlines. |
-| Repair junctions (Undo) | Repair branch attachments in the selected graph's growth data. |
+| Repair junctions (Undo) | For an older graph, create replacement Growth Data with a shared point at each true parent–child junction so native Manual Edit can move the joint. Save the repaired graph. |
 | Add root flare | Connect a native basal profile to the selected tree's Mesh Builder. |
 | Rebuild wind and collision | Save the selected graph and regenerate the interactive wind and collision assets. |
 
-**Editing an existing graph.** Use the **asset picker** under **Edit an existing PVE asset**, refresh the **node list**, and select the actual node to change. **Reload from selected node** starts the editable copy from the asset. **Copy prepared settings** transfers a compatible proposal into that copy. **Apply to selected node (Undo)** writes the result. When transferring centerlines, **Load axes for manual editing** reads the graph into Step 4 and **Write accepted axes (Undo)** writes the edited axes back. Regenerate the graph to inspect the result.
+**Editing an existing graph.** Use the **asset picker** under **Edit an existing PVE asset**, refresh the **node list**, and select the actual node to change. **Reload from selected node** starts the editable copy from the asset. **Copy prepared settings** transfers a compatible proposal into that copy. **Apply to selected node (Undo)** writes the result. When transferring centerlines, **Load axes for manual editing** reads the graph into Step 4 and **Write accepted axes (Undo)** writes the edited axes back. Regenerate the graph to inspect the result. If you use native **Manual Edit**, connect its output to **Mesher** so the edited axes feed the mesh.
 
 ### Native node parameters
 
@@ -486,7 +560,7 @@ SD_PVE exposes native UE Details views for **Growth**, **Phyllotaxy**, **Gravity
 | Setting | Initial value / limits | How to use it |
 | --- | --- | --- |
 | Preserve reconstructed skeleton | on | Connect the imported skeleton directly to Mesher. Grower settings remain available but do not change the reconstructed tree. |
-| Regularize branch thickness | on | Remove mask-width spikes using a branch-length-aware filter. Limit swollen junctions using distal calibre and downstream reach. Keep fine tips and exact centerline positions. Disable to compare raw mask widths. |
+| Regularize branch thickness | on | Reduce local width spikes with a branch-length-aware filter. Keep large measured changes when nearby sections of the same axis support them, and limit swollen junctions using distal calibre and downstream reach. Centerline positions stay fixed. |
 | Radius Filter Span Cm | 20 · 1–100 cm | Set the distance along each branch over which local radius spikes are smoothed. |
 | Terminal Radius Cm | 0.2 · 0.02–2 cm | Target radius for fine twig ends. Thick observed axes retain the minimum tip/base ratio instead of tapering to this radius. |
 | Minimum Tip Radius Ratio | 0.18 · 0.05–0.6 | Retains support at unresolved scaffold ends. A narrower measured distal radius takes priority. This setting never thickens a resolved fine tip. |
@@ -542,7 +616,7 @@ For packed textures use **R**, **G**, **B** or **A** for each scalar input, acco
 
 ### Root flare, wind and collision
 
-Choose the existing tree, click **Add root flare**, then edit the Mesh Builder's **Profile Details**. **Rebuild wind and collision** saves the graph and regenerates its interactive skeletal mesh, animation and collision assets. Use it after changing the graph or repairing its axes. When generating a new tree, **Generate wind and collision on creation** runs this step during creation. Check the generated references before requesting an interactive wind variant in Step 6.
+New PVE trees have a native basal profile. For an existing tree, use **Add root flare** to add the profile if its Mesh Builder has none, then tune it in **Profile Details**. **Rebuild wind and collision** saves the graph and regenerates the skeletal mesh, looping animation and branch collision. **Generate wind and collision on creation** runs the same operation for new trees. Successful generation selects that graph for Fab export and enables **Include interactive wind tree**.
 
 | Setting | Initial value / limits | How to use it |
 | --- | --- | --- |
@@ -551,13 +625,15 @@ Choose the existing tree, click **Add root flare**, then edit the Mesh Builder's
 
 ## Step 6 · Export an asset package, gallery and listing
 
-Select a saved PVE graph, give the product folder a stable name beginning with an English letter (up to 60 letters, digits and underscores), and choose a destination. Use a product name that does not already occupy the same content path in the authoring project. Every export gets a timestamped outer directory. For an unfoliated tree, clear **Include Leafy variant**. For a leafy tree, confirm that the graph's final connected output actually contains visible Twig instances.
+Select a saved PVE graph, give the product folder a stable name beginning with an English letter (up to 60 letters, digits and underscores), and choose a destination. Use a product name that does not already occupy the same content path in the authoring project. Every export gets a timestamped outer directory. Clear **Include Leafy variant** for an unfoliated tree. For a leafy tree, confirm that the graph's final connected output contains visible Twig instances.
+
+Step 6 writes a local asset package and draft listing files. Open the exported native graph in UE 5.8 with Epic's **Procedural Vegetation Editor** enabled. The exported project runs independently of SD_PVE. The authoring plugin has its own separate distribution package.
 
 ![Fab export panel with the selected PVE asset and gallery settings](./img/sd_pve/014.webp)
 
 | Control | Action |
 | --- | --- |
-| Use last generated / selected PVE | Choose the current target or the last generated tree as the source for Fab packaging. |
+| Use last generated / selected PVE | Select the last tree created by SD_PVE, or the current Step 5 target if no last-created tree is recorded. Use the asset picker to choose a different graph. |
 | Generate Fab asset package + gallery + listing | Save the selected PVE, then build its local package and listing files. The destination project uses Epic Procedural Vegetation Editor. |
 | Open last export folder | Show the most recent Fab export in the file browser. |
 | Copy Product information | Copy the generated product summary for pasting into the Fab listing. |
@@ -566,15 +642,15 @@ Select a saved PVE graph, give the product folder a stable name beginning with a
 
 | Setting | Initial value / limits | How to use it |
 | --- | --- | --- |
-| Include interactive wind tree | off | Include the generated interactive wind tree in the Fab package. |
+| Include interactive wind tree | off | Include the animated skeletal tree and its branch collision in the Unreal delivery. If the wind assets are missing or out of date for the selected graph, the exporter rebuilds them first. |
 | PVE asset | empty | Choose which existing PVE asset to package for Fab. |
 | Product folder name | SDTree | Stable product name used for the Unreal project and its single Content folder, such as WalnutTree. Use English letters, digits and underscores. The outer export folder gets a unique build suffix. |
 | Listing title | Tree - Leafy and Bare Branch Variants | Enter the product title to write into the generated Fab listing copy. |
 | Species / botanical name (optional) | empty | Optionally provide the common or botanical name for the generated listing. |
 | Export directory | empty | Empty uses Saved/SD_PVE/FabExports. Each run gets its own folder. |
 | Include Leafy variant | on | Exports Bare and Leafy. Fails if the final connected PVE output contains no visible Twig instances. The editable PVE and source Twigs are always included. |
-| Leafy triangle budget (0 = all Twigs) | 0 · min 0 | Zero keeps every visible Twig. A positive budget limits the expanded Leafy assembly and gallery. The editable PVE and reusable Twig assets are preserved. |
-| Exchange format | GLB | Choose whether to include GLB, USD, or both exchange formats in the package. |
+| Leafy triangle budget (0 = all Twigs) | 0 · min 0 | Zero keeps every visible Twig. A positive budget limits Twig placements in the assembled Leafy variant. Set it high enough for the Bare mesh and at least one Twig. The editable graph and reusable Twig meshes are preserved. |
+| Exchange format | GLB | Include GLB, USD or both for static geometry and baked materials. The worker enables UE's built-in **USD Importer** for USD. The editable graph is delivered in the Unreal ZIP. |
 | Generate gallery images (1920 x 1080) | on | Render still images for the generated Fab gallery. |
 | GLB texture maximum size (0 = no limit) | 2048 · 0–4096 | Use 0, 512, 1024, 2048 or 4096. Zero leaves the source texture settings in effect. USD uses its own material bake resolution. |
 | Generate turntable videos (MP4) | on | Render and encode turntable clips for the generated Fab gallery. |
@@ -583,7 +659,7 @@ Select a saved PVE graph, give the product folder a stable name beginning with a
 | Source materials may be redistributed | off | Records your confirmation for this product's photos, bark materials and Twig assets. Does not determine third-party license terms. |
 | Attribution / license notes | empty | Record required credits and any licensing terms for the source assets included with the product. |
 
-**Gallery video.** Install FFmpeg and FFprobe for MP4 output and set the FFmpeg path if needed. With both tree variants enabled, the exporter renders separate **Bare** and **Leafy** clips. Each clip shows one tree in elevation rotating about its root against a bright studio background. **Turntable duration** controls the time for one revolution. For a wind demonstration in a staged level, use **Misc → Tree and Twig Showcase Levels**.
+**Gallery video.** Install FFmpeg and FFprobe for MP4 output and set the FFmpeg path if needed. With both tree variants enabled, the exporter renders separate **Bare** and **Leafy** clips. Each clip shows one tree rotating about its root, filmed by a fixed orthographic camera with a shallow downward angle to show the studio floor and ground shadow. **Turntable duration** controls the time for one revolution. For a wind demonstration in a staged level, use **Misc → Tree and Twig Showcase Levels**.
 
 ### Find and validate the delivery
 
@@ -595,7 +671,7 @@ Select a saved PVE graph, give the product folder a stable name beginning with a
 | `Exchange/GLB` and `Exchange/USD` | Inspect the chosen exchange formats. GLB can cap texture resolution. USD uses its own material bake. Keep a USD stage beside its dependent files. Format-specific ZIPs are under Deliverables. |
 | `Gallery/Images`, `Gallery/Models`, `Gallery/Videos` | Check gallery stills, eligible GLB previews and each enabled turntable. Four still angles per variant are rendered when gallery images are enabled. |
 | `Listing` | Draft product information, format-specific technical details, additional setup information, source inventory and release checklist. The copy buttons use the most recent export. |
-| `Validation`, `validation.json`, `manifest.json` | Inspect the independent project load, Map Check, asset inventory, geometry counts and archive checksum. Review rights, credits and gallery appearance before using the delivery on Fab. |
+| `Validation/`, `validation.json`, `manifest.json` | Inspect the independent project load, Map Check and Content Browser check, then review the asset inventory, geometry counts and archive checksum. If delivery validation fails, read the validation logs before retrying. |
 
 ## Misc · Audit a delivery and render showcase levels
 
@@ -607,7 +683,7 @@ Select a `.uproject` to measure the Unreal delivery, or the directory holding th
 | --- | --- | --- |
 | Unreal project | empty | Choose the Unreal project to measure for the Fab technical details report. |
 | Exchange folder | empty | Choose a GLB folder or the folder containing a root USD scene. |
-| Report directory | empty | Choose where the generated technical details report will be saved. |
+| Report directory | empty | Choose the parent directory for the timestamped report. Empty uses `Saved/SD_PVE/FabMeasurements`. |
 
 | Control | Action |
 | --- | --- |
@@ -626,8 +702,8 @@ Generate **TreeShowcase** for full-size tree variants and **TwigShowcase** for i
 | Generate tree and Twig showcase levels | Create TreeShowcase and TwigShowcase with display actors at scale 1. An empty source uses the Fab selection or the current PVE. |
 | Open tree showcase level | Load the last generated tree showcase in the level editor. |
 | Open Twig showcase level | Load the last generated Twig showcase in the level editor. |
-| Export showcase image... | Render a still from the chosen showcase at the configured size and orientation. Landscape tree images leave space on the left. The image limit is 3 MB. |
-| Export wind showcase video... | Capture the wind showcase as an MP4 at the configured frame dimensions. The video limit is 300 MB. |
+| Export showcase image... | Render a JPEG or PNG at the configured size and orientation. Landscape tree images leave space on the left. The image limit is 3 MB. |
+| Export wind showcase video... | Capture one animation loop from the wind showcase with FFmpeg. Choose MP4, MOV or WebM. The video limit is 300 MB. |
 
 | Setting | Initial value / limits | How to use it |
 | --- | --- | --- |
@@ -644,8 +720,8 @@ Generate **TreeShowcase** for full-size tree variants and **TwigShowcase** for i
 | --- | --- | --- |
 | Video level | empty | Select a TreeShowcase with an interactive wind tree. Empty uses the last generated TreeShowcase. |
 | Video orientation | Landscape | Landscape frames all trees. Portrait frames only the wind tree. |
-| Video long edge (px) | 1920 · 2–8192 | Set the length in pixels of the longer edge of each exported video frame. |
-| Video short edge (px) | 1080 · 2–8192 | Set the length in pixels of the shorter edge of each exported video frame. |
+| Video long edge (px) | 1920 · 2–8192 | Enter an even pixel count greater than the short edge. |
+| Video short edge (px) | 1080 · 2–8192 | Enter an even pixel count for the shorter edge. |
 | FFmpeg executable | empty | Empty uses the Step 6 FFmpeg setting or searches PATH. |
 
 ## Example export technical details
@@ -674,4 +750,4 @@ Generate **TreeShowcase** for full-size tree variants and **TwigShowcase** for i
 | A smooth limb becomes jagged, or a short section looks swollen | Inspect the 2D trace first. Use a reference-trend guide and bounded smoothing for shape. Inspect crossing widths and the Step 5 thickness filter for local diameter errors. |
 | Added shoots disappear in the PVE graph | **Show density preview** only displays the proposal. Apply the density preview and check which axes were selected when creating the tree. |
 | Leafy export fails or the mesh is bare | Inspect the Palette meshes, Distributor wiring, start generation and density, then regenerate the selected graph. Use a Bare export when that is the intended asset. |
-| No video appears | Confirm that videos were enabled and that the export worker can find both FFmpeg and FFprobe. For wind showcase video also check the selected level and generated animation. Inspect the job status and worker log. |
+| No video appears | For Fab turntables, enable video and make both FFmpeg and FFprobe available. For a wind showcase, check FFmpeg, the selected TreeShowcase, its wind animation and the even frame dimensions. Read the job status and, for a Fab export, `worker.log`. |
