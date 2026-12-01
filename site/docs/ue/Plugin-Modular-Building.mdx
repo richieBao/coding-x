@@ -1,6 +1,8 @@
 ---
 sidebar_position: 200
 title: "[Plugin] Modular Building"
+description: "Assemble parametric building models in Unreal Engine using geometry and component data exported from Rhino and Grasshopper."
+homepage_image: /img/modular-building-card.png
 ---
 import Link from '@docusaurus/Link';
 import YouTubeEmbed from '@site/src/components/YouTubeEmbed';
@@ -36,9 +38,9 @@ You may use any 3D modeling software, such as Blender, as long as the final expo
 
 The graph code can be obtained directly from the downloaded file. If you are using another 3D modeling software for your design, you may ignore this part and refer directly to the exported .fbx model and the corresponding .csv data file format.
 
-![VoxelNest 3D Model](./img/voxelnest/voxelNest_01.png)
+![VoxelNest 3D Model](./img/voxelnest/voxelNest_01.webp)
 
-![Node-based programming (Graph) in Grasshopper](./img/voxelnest/voxelNestGHGraph.jpg)
+![Node-based programming (Graph) in Grasshopper](./img/voxelnest/voxelNestGHGraph.webp)
 
 ### B-Use the developed RH4UE plugin (Rhino3D) to assist in exporting the data file of the 3D model
 
@@ -56,11 +58,11 @@ The program iterates through the objects currently selected by the user in Rhino
 
 The program reads the selected objects’ attribute names (or uses their IDs as a fallback), calculates their axis-aligned bounding boxes (AABB) in the world coordinate system, and retrieves the coordinates of all eight corner points. It then writes each object’s data to the CSV file line by line, including the identifier and the 3D coordinates of each vertex. Standard CSV escaping rules are applied, ensuring compatibility with downstream data analysis or external spatial positioning workflows.
 
-![VoxelNest RH4UE plugin](./img/voxelnest/voxelNest_02.png)
+![VoxelNest RH4UE plugin](./img/voxelnest/voxelNest_02.webp)
 
 The exported .fbx 3D model and the corresponding .csv format data. You can export the .fbx model and the corresponding .csv geometric data either by unit or based on any set of geometric objects intended for assembly.
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_03.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_03.webp)
 
 
 | RowName            | MeshName           |   Corner0_X |   Corner0_Y |   Corner0_Z |   Corner1_X |   Corner1_Y |   Corner1_Z |   Corner2_X |   Corner2_Y |   Corner2_Z |   Corner3_X |   Corner3_Y |   Corner3_Z |   Corner4_X |   Corner4_Y |   Corner4_Z |   Corner5_X |   Corner5_Y |   Corner5_Z |   Corner6_X |   Corner6_Y |   Corner6_Z |   Corner7_X |   Corner7_Y |   Corner7_Z |
@@ -75,10 +77,10 @@ The exported .fbx 3D model and the corresponding .csv format data. You can expor
 
 After installing the ModularBuilding plugin, a "EUW Modular Building Toolset" button will appear under the Tools menu. Click it to launch the plugin.
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_27.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_27.webp)
 
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_04.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_04.webp)
 
 The **Modular Building Plugin** provides a suite of productivity tools inside Unreal Engine Editor Utility Widgets (EUWs) to speed up the handling of modular assets, from folder management to building assembly.
 
@@ -100,7 +102,7 @@ This manual explains the workflow and details each of the seven functional modul
 
 ### 1. Generate Folder
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_05.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_05.webp)
 
 **Purpose:**
 Quickly create standardized folder structures in your project’s Content Browser for organizing modular building assets.
@@ -119,7 +121,7 @@ Ensures all team members follow a unified directory structure, reducing confusio
 
 ### 2. One-click Add Collision
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_06.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_06.webp)
 
 **Purpose:**
 Automatically generate convex collision meshes for selected Static Mesh assets.
@@ -138,7 +140,7 @@ Eliminates repetitive manual collision setup and ensures assets are game-ready w
 
 ### 3. Assign Material by Prefix
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_07.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_07.webp)
 
 **Purpose:**
 Assign materials to static meshes based on naming prefixes or DataTable whitelist.
@@ -160,7 +162,7 @@ Ensures consistent material assignment for large asset sets, following naming co
 
 ### 4. Harvest and Reparent
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_08.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_08.webp)
 
 **Purpose:**
 Extract and reorganize components from existing Blueprints while preserving hierarchy and reparenting relationships.
@@ -183,7 +185,7 @@ Creates clean, reusable modular Blueprints from existing assets or actors, prese
 
 ### 5. Group & (Optional) Axis
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_09.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_09.webp)
 
 **Purpose:**
 Group meshes by distance or other rules and optionally create virtual axis helpers for alignment.
@@ -201,7 +203,7 @@ Simplifies modular hierarchy setup (e.g., doors → door handles), keeps pivots 
 
 ### 6. Import CSV → DataTable
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_10.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_10.webp)
 
 **Purpose:**
 Convert CSV files into Unreal DataTables based on a row struct definition.
@@ -224,7 +226,7 @@ Bridges external design data (e.g., Rhino/Grasshopper exported CSVs) into Unreal
 
 ### 7. Assemble Building
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_11.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_11.webp)
 
 **Purpose:**
 Automatically assemble building blocks into a complete modular building inside Unreal Engine using data-driven workflows.
@@ -243,7 +245,7 @@ Reduces manual drag-and-drop work, enables repeatable parametric-like building a
 
 ### 8. Merge Components → StaticMesh
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_26.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_26.webp)
 
 **Purpose:**
 Convert selected Blueprint components or placed actors into standalone Static Mesh assets for optimization, reuse, archiving, or Nanite conversion in Unreal Engine.
@@ -276,31 +278,31 @@ This plugin is particularly suited for workflows involving **parametric modeling
 Using the Modular Building plugin, a complex architectural structure consisting of 25 units was imported and assembled.
 :::
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_23.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_23.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_12.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_12.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_13.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_13.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_14.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_14.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_15.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_15.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_16.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_16.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_17.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_17.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_18.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_18.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_19.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_19.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_20.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_20.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_21.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_21.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_22.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_22.webp)
 
-![VoxelNest CSV data](./img/voxelnest/voxelNest_24.png)
+![VoxelNest CSV data](./img/voxelnest/voxelNest_24.webp)
 
 
 

@@ -22,6 +22,8 @@ jobs:
         working-directory: site   # ★ 关键：进入 site 子目录
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Homepage releases use each document's last commit.
 
       - uses: actions/setup-node@v4
         with:

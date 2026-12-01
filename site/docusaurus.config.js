@@ -5,6 +5,7 @@
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
 import {themes as prismThemes} from 'prism-react-renderer';
+import homepageReleases from './plugins/homepage-releases.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -74,6 +75,18 @@ const config = {
     ],
   ],
 
+  plugins: [
+    homepageReleases,
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'assets',
+        path: 'assets',
+        routeBasePath: 'assets',
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -93,7 +106,14 @@ const config = {
             type: 'docSidebar',
             sidebarId: 'AppDevelopment',
             position: 'left',
-            label: 'App Development',
+            label: 'App Dev.',
+          },
+          {
+            type: 'docSidebar',
+            docsPluginId: 'assets',
+            sidebarId: 'defaultSidebar',
+            position: 'left',
+            label: 'Asset',
           },
           {to: '/blog', label: 'Blog', position: 'left'},
           {

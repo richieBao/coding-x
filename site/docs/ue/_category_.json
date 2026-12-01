@@ -1,7 +1,8 @@
 {
-  "label": "Unreal Asset Hub",
+  "label": "UE Plugins",
   "position": 2,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/unreal-asset-hub"
   }
 }

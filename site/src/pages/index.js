@@ -33,7 +33,7 @@ export default function Home() {
   return (
     <Layout
       title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />">
+      description="Explore the latest apps, Unreal Engine plugins, and assets from coding-X.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

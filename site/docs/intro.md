@@ -1,5 +1,6 @@
 ---
 sidebar_position: 1
+homepage: false
 ---
 
 ## 1. Exploring the Best Pathways to Learn Programming Languages
