@@ -1,7 +1,7 @@
 ---
 title: "Coding-X:Walnut Tree"
 description: Bare and leafy walnut trees, reusable Nanite Twigs, and an editable Procedural Vegetation graph for Unreal Engine 5.8 on Windows.
-homepage_image: /img/walnut-tree-card.png
+homepage_image: /img/walnut-tree-card.webp
 sidebar_position: 1
 ---
 
